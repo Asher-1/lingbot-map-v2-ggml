@@ -299,6 +299,11 @@ runs on the processed RGB canvas, aligned with the predicted depth.
 keeping all camera frustums and RGB previews. These controls only affect
 visualization; inference and saved predictions are left unchanged.
 
+When available memory is low, `demo.py` automatically enables `--low-vram`.
+This mode keeps the paged KV cache in CPU memory and runs inference in eager
+mode. Every input frame still receives a camera pose and a dense depth map.
+Use `--low-vram` or `--no-low-vram` to override automatic selection.
+
 The server binds to `127.0.0.1:8080` by default. For a remote machine, forward the port:
 
 ```bash

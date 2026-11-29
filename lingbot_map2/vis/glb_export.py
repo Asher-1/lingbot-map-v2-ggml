@@ -75,14 +75,17 @@ def _unproject_depth_to_world(
         raise ValueError(f"Expected depth with shape (S, H, W[, 1]), got {depth.shape}")
     num_frames, height, width = depth.shape
     yy, xx = np.mgrid[0:height, 0:width]
-    pixels = np.stack([xx, yy, np.ones_like(xx)], axis=-1).reshape(-1, 3).astype(np.float64)
+    pixels = np.stack([xx, yy, np.ones_like(xx)], axis=-1).reshape(-1, 3).astype(np.float32)
     points = np.empty((num_frames, height, width, 3), dtype=np.float32)
     for i in range(num_frames):
-        inv_k = np.linalg.inv(np.asarray(intrinsics[i], dtype=np.float64))
+        inv_k = np.linalg.inv(np.asarray(intrinsics[i], dtype=np.float64)).astype(np.float32)
+        rot_t = np.asarray(poses_c2w[i, :3, :3], dtype=np.float32).T
+        trans = np.asarray(poses_c2w[i, :3, 3], dtype=np.float32)
         rays = pixels @ inv_k.T
-        cam_pts = rays * depth[i].reshape(-1, 1)
-        world_pts = cam_pts @ poses_c2w[i, :3, :3].T + poses_c2w[i, :3, 3]
-        points[i] = world_pts.reshape(height, width, 3).astype(np.float32)
+        rays *= depth[i].reshape(-1, 1)
+        world_pts = rays @ rot_t
+        world_pts += trans
+        points[i] = world_pts.reshape(height, width, 3)
     return points
 
 

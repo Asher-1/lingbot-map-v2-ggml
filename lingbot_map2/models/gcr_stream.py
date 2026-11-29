@@ -114,16 +114,23 @@ class GCRStream:
         self.metadata["compile"] = "reduce-overhead; lazy shape-dependent capture"
         return self
 
-    def create_stream(self, *, output_device="cpu"):
+    def create_stream(
+        self, *, output_device="cpu", offload_kv=False, depth_chunk_size=None
+    ):
         from ..aggregator.stream import Stream
 
         if self._stream is not None:
             raise RuntimeError("close the active stream before creating another")
-        stream = Stream(self, output_device=output_device)
+        stream = Stream(
+            self,
+            output_device=output_device,
+            offload_kv=offload_kv,
+            depth_chunk_size=depth_chunk_size,
+        )
         self._stream = stream
         return stream
 
-    def warmup(self, frames, *, output_device="cpu"):
+    def warmup(self, frames, *, output_device="cpu", depth_chunk_size=None):
         """Use disposable streams on real geometry before measuring throughput."""
         if self._stream is not None:
             raise RuntimeError("close the active stream before warmup")
@@ -134,7 +141,9 @@ class GCRStream:
             )
         passes = 3 if self._compiled is not None else 1
         for _ in range(passes):
-            with self.create_stream(output_device=output_device) as stream:
+            with self.create_stream(
+                output_device=output_device, depth_chunk_size=depth_chunk_size
+            ) as stream:
                 for frame in images[0]:
                     stream.online(frame)
         if self.device.type == "cuda":
@@ -156,6 +165,7 @@ def load_model(
     height=None,
     compile=True,
     max_frames=None,
+    backbone_bf16=False,
 ):
     """Load the published causal weights/config pair. No default weights exist."""
     path, spec, config_path = resolve_checkpoint(checkpoint, config)
@@ -186,6 +196,12 @@ def load_model(
     # Audit every head before applying an explicitly requested pose-only option.
     if not depth:
         native.depth_head = None
+    if backbone_bf16:
+        # Cast only Linear/Conv2d backbone weights to BF16 before moving to GPU:
+        # autocast already executes these ops in BF16 while keeping norms/RoPE/heads in FP32.
+        for module in native.aggregator.modules():
+            if isinstance(module, (torch.nn.Linear, torch.nn.Conv2d)):
+                module.to(dtype=torch.bfloat16)
     native.eval().to(target)
     metadata = {
         "release": "LingBot-Map2 Streaming (causal-only)",
@@ -195,7 +211,11 @@ def load_model(
         "temporal_capacity": capacity,
         "depth_enabled": depth,
         "attention": "SDPA initialization/frame attention; FlashInfer FA2 paged online",
-        "precision": "BF16 backbone; FP32 Camera4 and DPT",
+        "precision": (
+            "BF16 backbone Linear/Conv2d weights; FP32 norms, Camera4 and DPT"
+            if backbone_bf16
+            else "BF16 backbone; FP32 Camera4 and DPT"
+        ),
         "compile": False,
     }
     model = GCRStream(

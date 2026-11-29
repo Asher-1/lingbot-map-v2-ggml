@@ -28,9 +28,13 @@ def prepare_global(block, tokens, rope):
 class Stream:
     """One stream owns one model. Only persistent arrivals advance its clock."""
 
-    def __init__(self, model, *, output_device="cpu"):
+    def __init__(
+        self, model, *, output_device="cpu", offload_kv=False, depth_chunk_size=None
+    ):
         self.model = model
         self.output_device = model._output_device(output_device)
+        self._offload_kv = bool(offload_kv)
+        self._depth_chunk_size = depth_chunk_size
         self._pending = []
         self._count = 0
         self._paged = None
@@ -101,12 +105,12 @@ class Stream:
                 if self._paged is None:
                     output = F.scaled_dot_product_attention(query, key, value)
                     output = output[0].transpose(0, 1)
-                    prefix_kv.append(
-                        (
-                            unpack_tokens(key, count, patches, 5),
-                            unpack_tokens(value, count, patches, 5),
-                        )
-                    )
+                    k_unpacked = unpack_tokens(key, count, patches, 5)
+                    v_unpacked = unpack_tokens(value, count, patches, 5)
+                    if self._offload_kv:
+                        k_unpacked = k_unpacked.to(device="cpu", dtype=torch.bfloat16)
+                        v_unpacked = v_unpacked.to(device="cpu", dtype=torch.bfloat16)
+                    prefix_kv.append((k_unpacked, v_unpacked))
                 else:
                     dtype = self._paged.dtype
                     natural_key = unpack_tokens(key, 1, patches, 5)[0, :, 0].transpose(
@@ -131,15 +135,20 @@ class Stream:
             poses, camera = native.camera_head(features[23].float(), self._camera)
             output = {"pose_enc": poses}
             if native.depth_head is not None:
+                dpt_kwargs = {}
+                if self._depth_chunk_size is not None:
+                    dpt_kwargs["frames_chunk_size"] = self._depth_chunk_size
                 depth, confidence = native.depth_head(
                     [features[i].float() for i in (4, 11, 17, 23)],
                     images=images.float(),
                     patch_start_idx=5,
+                    **dpt_kwargs,
                 )
                 output.update(depth=depth, depth_conf=confidence)
         result = decode_predictions(
             output, (height, width), output_device=self.output_device
         )
+        del features, output, poses
         result["frame_indices"] = (
             np.arange(self._count, self._count + count)
             if self.output_device.type == "cpu"
@@ -161,16 +170,21 @@ class Stream:
                 window=self.model.config.sliding_window,
                 capacity=self.model.config.max_frames,
                 device=images.device,
+                offload_kv=self._offload_kv,
             )
             for index in range(count):
                 pool.begin()
-                for layer, (key, value) in enumerate(prefix_kv):
+                for layer in range(len(prefix_kv)):
+                    key, value = prefix_kv[layer]
                     pool.write(
                         layer,
                         key[0, :, index].transpose(0, 1).to(pool.dtype),
                         value[0, :, index].transpose(0, 1).to(pool.dtype),
                     )
+                    if index == count - 1:
+                        prefix_kv[layer] = None
                 pool.commit()
+            prefix_kv.clear()
         else:
             pool.commit()
         self._paged = pool

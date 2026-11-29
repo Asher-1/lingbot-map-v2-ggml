@@ -30,6 +30,7 @@ class PagedKVCache:
         capacity=1024,
         device="cuda",
         dtype=torch.bfloat16,
+        offload_kv=False,
     ):
         import flashinfer
 
@@ -49,17 +50,31 @@ class PagedKVCache:
         self.capacity = capacity
         self.device = torch.device(device)
         self.dtype = dtype
+        self.offload_kv = bool(offload_kv)
         # One extra patch page makes failed/transient steps independent of eviction.
-        self.patch_pages = scale + window + 1
+        self.patch_pages = min(scale + window, capacity) + 1
         self.special_pages = math.ceil((capacity + 1) * special / patches)
-        self.pool = [
-            torch.empty(
-                (self.patch_pages + self.special_pages, 2, patches, heads, dim),
-                device=device,
-                dtype=dtype,
-            )
-            for _ in range(layers)
-        ]
+        layer_shape = (self.patch_pages + self.special_pages, 2, patches, heads, dim)
+        if self.offload_kv:
+            try:
+                self.cpu_pool = [
+                    torch.empty(layer_shape, device="cpu", dtype=dtype, pin_memory=True)
+                    for _ in range(layers)
+                ]
+            except RuntimeError:
+                self.cpu_pool = [
+                    torch.empty(layer_shape, device="cpu", dtype=dtype)
+                    for _ in range(layers)
+                ]
+            self.gpu_buf = torch.empty(layer_shape, device=device, dtype=dtype)
+            self.pool = None
+        else:
+            self.cpu_pool = None
+            self.gpu_buf = None
+            self.pool = [
+                torch.empty(layer_shape, device=device, dtype=dtype)
+                for _ in range(layers)
+            ]
         self.active = collections.deque()
         self.free = list(range(self.patch_pages - 1, -1, -1))
         self.count = 0
@@ -113,14 +128,16 @@ class PagedKVCache:
             raise RuntimeError("invalid write")
         if k.dtype != self.dtype or v.dtype != self.dtype:
             raise TypeError("no silent KV conversion")
+        target_pool = self.cpu_pool[layer] if self.offload_kv else self.pool[layer]
+        page = self.pending["page"]
         for bank, x in enumerate((k, v)):
-            self.pool[layer][self.pending["page"], bank].copy_(x[self.special :])
+            target_pool[page, bank].copy_(x[self.special :])
             start = self.count * self.special
             done = 0
             while done < self.special:
                 p, off = divmod(start + done, self.patches)
                 take = min(self.special - done, self.patches - off)
-                self.pool[layer][self.patch_pages + p, bank, off : off + take].copy_(
+                target_pool[self.patch_pages + p, bank, off : off + take].copy_(
                     x[done : done + take]
                 )
                 done += take
@@ -131,6 +148,18 @@ class PagedKVCache:
             raise RuntimeError("query before write")
         if q.dtype != self.dtype:
             raise TypeError("query dtype mismatch")
+        if self.offload_kv:
+            pool_l = self.cpu_pool[layer]
+            used_patch_max = max(p for _, p in self.pending["active"]) + 1
+            used_spec = math.ceil((self.count + 1) * self.special / self.patches)
+            self.gpu_buf[:used_patch_max].copy_(
+                pool_l[:used_patch_max], non_blocking=True
+            )
+            self.gpu_buf[self.patch_pages : self.patch_pages + used_spec].copy_(
+                pool_l[self.patch_pages : self.patch_pages + used_spec],
+                non_blocking=True,
+            )
+            return self.wrapper.run(q.contiguous(), self.gpu_buf)
         return self.wrapper.run(q.contiguous(), self.pool[layer])
 
     def commit(self):

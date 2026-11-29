@@ -496,12 +496,10 @@ def apply_sky_segmentation(
     if sky_mask_array is None:
         return conf
 
-    if sky_mask_array.shape[0] < num_frames:
-        padded = np.zeros((num_frames, height, width), dtype=sky_mask_array.dtype)
-        padded[: sky_mask_array.shape[0]] = sky_mask_array
-        sky_mask_array = padded
-    elif sky_mask_array.shape[0] > num_frames:
-        sky_mask_array = sky_mask_array[:num_frames]
-
-    sky_mask_binary = (sky_mask_array > _SKYSEG_SOFT_THRESHOLD).astype(np.float32)
-    return conf * sky_mask_binary
+    masked = np.array(conf, dtype=np.float32, copy=True)
+    valid_frames = min(num_frames, sky_mask_array.shape[0])
+    for i in range(valid_frames):
+        masked[i][sky_mask_array[i] <= _SKYSEG_SOFT_THRESHOLD] = 0.0
+    if valid_frames < num_frames:
+        masked[valid_frames:] = 0.0
+    return masked

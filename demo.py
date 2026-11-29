@@ -5,7 +5,10 @@
 import argparse
 import gc
 import json
+import os
 from pathlib import Path
+
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 import numpy as np
 
@@ -17,6 +20,21 @@ from lingbot_map2.utils.load_fn import (
 )
 
 DEFAULT_DEMO_KEYFRAMES = 320
+AUTO_LOW_VRAM_THRESHOLD_GIB = 10.0
+
+
+def _resolve_low_vram(requested, device):
+    """Decide whether to offload KV cache to pinned CPU RAM for low-VRAM GPUs."""
+    if requested is not None:
+        return bool(requested)
+    import torch
+
+    target = torch.device(device)
+    if target.type != "cuda" or not torch.cuda.is_available():
+        return False
+    free_bytes, _ = torch.cuda.mem_get_info(target)
+    free_gib = free_bytes / (1024**3)
+    return free_gib < AUTO_LOW_VRAM_THRESHOLD_GIB
 
 
 def select_demo_keyframes(
@@ -36,11 +54,15 @@ def select_demo_keyframes(
     return exact_keyframe_ids(count, prefix=prefix, num_keyframes=target)
 
 
-def run_online_inference(model, paths, keyframes):
+def run_online_inference(
+    model, paths, keyframes, *, offload_kv=False, depth_chunk_size=1
+):
     """Run pure causal Online streaming inference and collect full predictions."""
     pending_rgbs = []
     images, poses, intrinsics, depths, confs = [], [], [], [], []
-    with model.create_stream() as stream:
+    with model.create_stream(
+        offload_kv=offload_kv, depth_chunk_size=depth_chunk_size
+    ) as stream:
         for raw_id, path in enumerate(paths):
             tensor = model.prepare(path)[0, 0]
             rgb = (
@@ -64,12 +86,22 @@ def run_online_inference(model, paths, keyframes):
             pending_rgbs.clear()
     if len(images) != len(paths):
         raise RuntimeError("incomplete Online prediction coverage")
+    stacked_images = np.stack(images, axis=0)
+    images.clear()
+    cat_poses = np.concatenate(poses, axis=0)
+    poses.clear()
+    cat_intrinsics = np.concatenate(intrinsics, axis=0)
+    intrinsics.clear()
+    cat_depths = np.concatenate(depths, axis=0)
+    depths.clear()
+    cat_confs = np.concatenate(confs, axis=0)
+    confs.clear()
     return {
-        "images": np.stack(images, axis=0),
-        "poses_c2w": np.concatenate(poses, axis=0),
-        "intrinsics": np.concatenate(intrinsics, axis=0),
-        "depth": np.concatenate(depths, axis=0),
-        "depth_conf": np.concatenate(confs, axis=0),
+        "images": stacked_images,
+        "poses_c2w": cat_poses,
+        "intrinsics": cat_intrinsics,
+        "depth": cat_depths,
+        "depth_conf": cat_confs,
     }
 
 
@@ -136,6 +168,15 @@ def main(argv=None):
     parser.add_argument("--height", type=int)
     parser.add_argument(
         "--compile", action=argparse.BooleanOptionalAction, default=True
+    )
+    parser.add_argument(
+        "--low-vram",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help=(
+            "offload the paged KV cache to CPU memory and run in eager mode "
+            "(enabled automatically when available memory is low)"
+        ),
     )
     keyframe_policy = parser.add_mutually_exclusive_group()
     keyframe_policy.add_argument(
@@ -213,6 +254,7 @@ def main(argv=None):
             args.num_keyframes,
             args.keyframe_interval,
             args.max_frames,
+            args.low_vram,
         )
     ):
         parser.error("--predictions uses the saved run's images and configuration")
@@ -249,6 +291,15 @@ def main(argv=None):
             parser.error(
                 f"--max-frames must be at least {required} for these keyframes"
             )
+        use_low_vram = _resolve_low_vram(args.low_vram, args.device)
+        use_compile = args.compile and not use_low_vram
+        if use_low_vram:
+            print("Using --low-vram (CPU-offloaded KV cache, eager mode).", flush=True)
+        effective_max_frames = (
+            max(spec.scale_frames, required)
+            if args.max_frames is None
+            else args.max_frames
+        )
         print(
             f"Running Online inference on {len(paths)} frames "
             f"({len(keyframes)} persistent keyframes in KV cache, "
@@ -261,21 +312,36 @@ def main(argv=None):
             device=args.device,
             width=args.width,
             height=args.height,
-            compile=args.compile,
-            max_frames=args.max_frames,
+            compile=use_compile,
+            max_frames=effective_max_frames,
             depth=True,
+            backbone_bf16=True,
         )
-        if args.compile and len(paths) > spec.scale_frames:
-            model.warmup(paths[: min(spec.scale_frames + 2, capacity)])
-        pred_dict = run_online_inference(model, paths, keyframes)
+        if use_compile and len(paths) > spec.scale_frames:
+            model.warmup(
+                paths[: min(spec.scale_frames + 2, effective_max_frames)],
+                depth_chunk_size=1,
+            )
+        pred_dict = run_online_inference(
+            model,
+            paths,
+            keyframes,
+            offload_kv=use_low_vram,
+            depth_chunk_size=1,
+        )
         str_paths = [str(p) for p in paths]
         device = model.device
         del model
-        gc.collect()
         if device.type == "cuda":
             import torch
 
+            if use_compile:
+                torch._dynamo.reset()
+            gc.collect()
             torch.cuda.empty_cache()
+            torch.cuda.ipc_collect()
+        else:
+            gc.collect()
     else:
         pred_dict, str_paths = load_saved_predictions(args.predictions)
 
@@ -295,6 +361,8 @@ def main(argv=None):
         sky_mask_dir=args.sky_mask_dir,
         sky_mask_visualization_dir=args.sky_mask_visualization_dir,
     )
+    del pred_dict
+    gc.collect()
     print(
         f"Open http://{args.host}:{viewer.server.get_port()} in your browser.",
         flush=True,

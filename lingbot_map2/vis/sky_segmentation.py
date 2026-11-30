@@ -100,7 +100,7 @@ def _ensure_skyseg_model(skyseg_model_path: Optional[str]) -> str:
     return str(path)
 
 
-def _create_ort_session(model_path: str):
+def _create_ort_session(model_path: str, use_gpu: bool = True):
     if onnxruntime is None:
         raise ModuleNotFoundError(
             "onnxruntime is required for --mask-sky; install with: pip install -e '.[vis]'",
@@ -109,9 +109,34 @@ def _create_ort_session(model_path: str):
     options = onnxruntime.SessionOptions()
     options.intra_op_num_threads = 4
     options.inter_op_num_threads = 1
-    return onnxruntime.InferenceSession(
-        str(model_path), sess_options=options, providers=["CPUExecutionProvider"]
-    )
+
+    providers = []
+    if use_gpu and "CUDAExecutionProvider" in onnxruntime.get_available_providers():
+        if hasattr(onnxruntime, "preload_dlls"):
+            try:
+                onnxruntime.preload_dlls()
+            except Exception:
+                pass
+        else:
+            try:
+                import torch  # noqa: F401
+            except ImportError:
+                pass
+        providers.append("CUDAExecutionProvider")
+    providers.append("CPUExecutionProvider")
+
+    try:
+        return onnxruntime.InferenceSession(
+            str(model_path), sess_options=options, providers=providers
+        )
+    except Exception:
+        if providers != ["CPUExecutionProvider"]:
+            return onnxruntime.InferenceSession(
+                str(model_path),
+                sess_options=options,
+                providers=["CPUExecutionProvider"],
+            )
+        raise
 
 
 def run_skyseg(
@@ -327,6 +352,7 @@ def load_or_create_sky_masks(
     sky_mask_visualization_dir: Optional[str] = None,
     target_shape: Optional[Tuple[int, int]] = None,
     num_frames: Optional[int] = None,
+    use_gpu: bool = True,
 ) -> Optional[np.ndarray]:
     """Load cached sky masks or generate them with the ONNX model."""
     if onnxruntime is None:
@@ -341,7 +367,7 @@ def load_or_create_sky_masks(
 
     resolved_model = _ensure_skyseg_model(skyseg_model_path)
     model_fingerprint = _get_model_fingerprint(resolved_model)
-    skyseg_session = _create_ort_session(resolved_model)
+    skyseg_session = _create_ort_session(resolved_model, use_gpu=use_gpu)
     sky_masks = []
 
     if sky_mask_visualization_dir is not None:
@@ -479,6 +505,7 @@ def apply_sky_segmentation(
     skyseg_model_path: Optional[str] = None,
     sky_mask_dir: Optional[str] = None,
     sky_mask_visualization_dir: Optional[str] = None,
+    use_gpu: bool = True,
 ) -> np.ndarray:
     """Apply sky segmentation to a (S, H, W) confidence array."""
     num_frames, height, width = conf.shape
@@ -492,6 +519,7 @@ def apply_sky_segmentation(
         sky_mask_visualization_dir=sky_mask_visualization_dir,
         target_shape=(height, width),
         num_frames=num_frames,
+        use_gpu=use_gpu,
     )
     if sky_mask_array is None:
         return conf

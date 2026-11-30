@@ -102,6 +102,7 @@ def predictions_to_glb(
     skyseg_model_path: str = "skyseg.onnx",
     sky_mask_dir: Optional[str] = None,
     sky_mask_visualization_dir: Optional[str] = None,
+    sky_cpu: bool = False,
 ) -> "trimesh.Scene":
     """Convert predictions to a 3D scene represented as a trimesh.Scene for GLB export."""
     if trimesh is None:
@@ -153,6 +154,7 @@ def predictions_to_glb(
             skyseg_model_path=skyseg_model_path,
             sky_mask_dir=sky_mask_dir,
             sky_mask_visualization_dir=sky_mask_visualization_dir,
+            sky_cpu=sky_cpu,
         )
 
     if selected_frame_idx is not None:
@@ -221,6 +223,7 @@ def _apply_sky_mask(
     skyseg_model_path: str = "skyseg.onnx",
     sky_mask_dir: Optional[str] = None,
     sky_mask_visualization_dir: Optional[str] = None,
+    sky_cpu: bool = False,
 ) -> np.ndarray:
     image_folder = None
     if target_dir is not None:
@@ -237,6 +240,7 @@ def _apply_sky_mask(
         skyseg_model_path=skyseg_model_path,
         sky_mask_dir=sky_mask_dir,
         sky_mask_visualization_dir=sky_mask_visualization_dir,
+        use_gpu=not sky_cpu,
     )
 
 

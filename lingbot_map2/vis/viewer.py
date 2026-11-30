@@ -255,6 +255,7 @@ class PointCloudViewer:
         pred_dict: Optional[Dict[str, Any]] = None,
         use_point_map: bool = False,
         mask_sky: bool = False,
+        sky_cpu: bool = False,
         image_folder: Optional[str] = None,
         image_paths: Optional[List[str]] = None,
         skyseg_model_path: Optional[str] = None,
@@ -323,6 +324,7 @@ class PointCloudViewer:
                 pred_dict,
                 use_point_map=use_point_map,
                 mask_sky=mask_sky,
+                sky_cpu=sky_cpu,
                 image_folder=image_folder,
                 image_paths=image_paths,
                 skyseg_model_path=skyseg_model_path,
@@ -429,6 +431,7 @@ class PointCloudViewer:
         sky_mask_visualization_dir: Optional[str] = None,
         depth_stride: int = 1,
         skyseg_model_path: Optional[str] = None,
+        sky_cpu: bool = False,
     ) -> Tuple[List, List, List, Dict]:
         """Extract per-frame point clouds, colors, confidences and camera poses."""
         images = np.asarray(pred_dict["images"])
@@ -490,6 +493,7 @@ class PointCloudViewer:
                     skyseg_model_path=skyseg_model_path,
                     sky_mask_dir=sky_mask_dir,
                     sky_mask_visualization_dir=sky_mask_visualization_dir,
+                    use_gpu=not sky_cpu,
                 )
         else:
             sel_world_points = np.zeros((0, 0, 0, 3), dtype=np.float32)

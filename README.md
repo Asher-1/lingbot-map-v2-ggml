@@ -319,7 +319,11 @@ On first use, the model is downloaded from
 [skyseg](https://huggingface.co/JianyuanWang/skyseg) to
 `~/.cache/lingbot-map2/skyseg.onnx`. Use `--sky-model /path/to/skyseg.onnx` for an
 existing model and `--sky-mask-dir /path/to/cache` to reuse masks. Segmentation
-runs on the processed RGB canvas, aligned with the predicted depth.
+runs on GPU (CUDA) by default when `onnxruntime-gpu` is available, and falls back
+to CPU automatically otherwise. If GPU memory is limited, pass `--sky-cpu` to
+force sky segmentation to run on CPU (note that `--sky-cpu` is significantly
+slower, especially on long image sequences). Segmentation runs on the processed RGB
+canvas, aligned with the predicted depth.
 
 `--depth-stride` optionally projects depth every N frames (default 1) while
 keeping all camera frustums and RGB previews. These controls only affect

@@ -218,6 +218,12 @@ def main(argv=None):
     )
     parser.add_argument("--mask-sky", "--mask_sky", action="store_true")
     parser.add_argument(
+        "--sky-cpu",
+        "--sky_cpu",
+        action="store_true",
+        help="run ONNX sky segmentation on CPU instead of GPU when GPU memory is limited (significantly slower, especially on long sequences)",
+    )
+    parser.add_argument(
         "--sky-model",
         "--sky_model",
         help="skyseg.onnx; downloaded to ~/.cache/lingbot-map2/skyseg.onnx if omitted",
@@ -355,6 +361,7 @@ def main(argv=None):
         downsample_factor=args.downsample_factor,
         depth_stride=args.depth_stride,
         mask_sky=args.mask_sky,
+        sky_cpu=args.sky_cpu,
         image_folder=args.images,
         image_paths=str_paths,
         skyseg_model_path=args.sky_model,

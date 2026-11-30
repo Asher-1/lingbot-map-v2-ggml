@@ -38,6 +38,16 @@ LingBot-Map 2.0 predicts camera poses and dense geometry from incoming RGB seque
 - **Streaming Reconstruction:** Predict camera poses, intrinsics, depth and confidence from incoming RGB frames.
 - **Flexible Integration:** Run reconstruction from the command line or integrate frame-by-frame inference and keyframe selection into your application.
 
+Compared to **LingBot-Map (V1)**, **LingBot-Map 2.0** substantially reduces long-trajectory drift in causal online streaming across multi-kilometer benchmarks (sequence-averaged Sim(3)-aligned **ATE (m) ↓**, Technical Report Table 2):
+
+| Method | Setting | KITTI (m) ↓ | VBR (m) ↓ | Oxford Spires (m) ↓ |
+| :--- | :--- | ---: | ---: | ---: |
+| VGGT-Ω | Offline | 122.19 | 65.65 | 10.11 |
+| LingBot-Map (V1) | Streaming | 24.07 | 31.12 | 8.25 |
+| **LingBot-Map 2.0 (Online Streaming)** | Streaming | **17.56** | **17.01** | **6.17** |
+
+<sub>Sequence-averaged Sim(3)-aligned ATE (m, lower is better) from Table 2 of the technical report across all 11 KITTI, 7 VBR, and 10 Oxford Spires full-timeline trajectories (VGGT-Ω is evaluated on Uniform480 keyframes with interpolation; LingBot-Map 2.0 (Online Streaming) corresponds to <i>Ours (Online)</i> under causal online inference).</sub>
+
 ---
 
 ## 📑 Table of Contents
@@ -128,18 +138,37 @@ pip install -e ".[vis]"
 
 | Model Name | Hugging Face | ModelScope | Description |
 | :--- | :--- | :--- | :--- |
-| LingBot-Map 2.0 Geometric Streaming Base Model | [Hugging Face](https://huggingface.co/collections/robbyant/lingbot-map-v2) | [ModelScope](https://modelscope.cn/models/Robbyant/lingbot-map-v2) | Pure causal checkpoint for online 3D reconstruction. |
+| LingBot-Map 2.0 Geometric Streaming Base Model | [Hugging Face](https://huggingface.co/robbyant/lingbot-map-v2-base-streaming) ([Collection](https://huggingface.co/collections/robbyant/lingbot-map-v2)) | [ModelScope](https://modelscope.cn/models/Robbyant/lingbot-map-v2) | Pure causal checkpoint for online 3D reconstruction. |
 
-Download the paired configuration and weights:
+Download the paired configuration (`config.json`) and weights (`model_weights.pt`) with `download_model.py`, which automatically validates the weight SHA-256:
+
+**From Hugging Face:**
 
 ```bash
 pip install -U huggingface_hub
-hf auth login
 python download_model.py --source hf --output checkpoints/base-streaming
 ```
 
-For ModelScope, install `modelscope`, authenticate with a permitted account and
-use `--source modelscope`. The downloader validates the weight SHA-256.
+Or download directly with the Hugging Face CLI:
+
+```bash
+hf download robbyant/lingbot-map-v2-base-streaming \
+    config.json model_weights.pt --local-dir checkpoints/base-streaming
+```
+
+**From ModelScope:**
+
+```bash
+pip install -U modelscope
+python download_model.py --source modelscope --output checkpoints/base-streaming
+```
+
+Or download directly with the ModelScope CLI:
+
+```bash
+modelscope download --model Robbyant/lingbot-map-v2 \
+    config.json model_weights.pt --local_dir checkpoints/base-streaming
+```
 
 Keep `model_weights.pt` and `config.json` together and pass both paths as shown below. The [released configuration](configs/base-streaming.json) describes the Geometric Streaming Base Model checkpoint; [causal.example.json](configs/causal.example.json) is only a schema example. The loader checks the checkpoint SHA256, causal training mode, and every parameter key and shape. It accepts a model-only tensor dictionary or a `model` tensor dictionary loaded with `weights_only=True`.
 
@@ -229,8 +258,6 @@ Download the original images from the [Hugging Face example dataset](https://hug
 
 ```bash
 pip install -U huggingface_hub
-# While the dataset is private, first log in with an authorized account:
-hf auth login
 hf download robbyant/lingbot-map-v2-examples --repo-type dataset \
     courthouse.tar university.tar bund.tar apartment.tar \
     manifest.json --local-dir example

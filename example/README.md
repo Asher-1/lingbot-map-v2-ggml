@@ -25,8 +25,6 @@ Run from the code repository root:
 
 ```bash
 pip install -U huggingface_hub
-# While the dataset is private, first log in with an authorized account:
-hf auth login
 hf download robbyant/lingbot-map-v2-examples --repo-type dataset \
     courthouse.tar university.tar bund.tar apartment.tar \
     manifest.json --local-dir example
@@ -91,7 +89,7 @@ python demo.py --checkpoint checkpoints/base-streaming/model_weights.pt \
 
 The helper copies the 321 PNGs listed in `manifest.json`, checks each SHA-256, and preserves the original six-digit frame names. Natural filename order reproduces the tested Uniform320 selection from the 4,071-frame sequence. Use `--keyframe-interval 1` because these inputs are already keyframes. All 321 produce camera poses and dense depth. With `--depth-stride 1`, the viewer projects every frame into the point cloud.
 
-The private HF dataset also supplies the helper and manifest independently:
+The Hugging Face example dataset also supplies the helper and manifest independently:
 
 ```bash
 hf download robbyant/lingbot-map-v2-examples --repo-type dataset \

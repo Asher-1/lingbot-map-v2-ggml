@@ -130,8 +130,7 @@ pip install -e ".[vis]"
 | :--- | :--- | :--- | :--- |
 | LingBot-Map 2.0 Geometric Streaming Base Model | [Hugging Face](https://huggingface.co/collections/robbyant/lingbot-map-v2) | [ModelScope](https://modelscope.cn/models/Robbyant/lingbot-map-v2) | Pure causal checkpoint for online 3D reconstruction. |
 
-The model repositories are currently private. Authenticate with an
-account that has access, then download the paired configuration and weights:
+Download the paired configuration and weights:
 
 ```bash
 pip install -U huggingface_hub

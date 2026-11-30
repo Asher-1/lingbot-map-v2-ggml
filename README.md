@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="docs/lingbot-map-v2_paper.pdf"><img src="https://img.shields.io/badge/Technical_Report-PDF-b31b1b" alt="Technical Report PDF" height="20"></a>
-  <a href="#arxiv"><img src="https://img.shields.io/badge/arXiv_Version-Coming_soon-b31b1b" alt="arXiv Version (Coming soon)" height="20"></a>
+  <a href="https://arxiv.org/pdf/2611.36099"><img src="https://img.shields.io/badge/arXiv_Version-2611.36099-b31b1b" alt="arXiv Version 2611.36099" height="20"></a>
   <a href="https://technology.robbyant.com/lingbot-map-v2"><img src="https://img.shields.io/badge/Project-Website-007ec6" alt="Project Website" height="20"></a>
   <a href="https://huggingface.co/collections/robbyant/lingbot-map-v2"><img src="https://img.shields.io/badge/%F0%9F%A4%97_Model-HuggingFace-orange" alt="Model on Hugging Face" height="20"></a>
   <a href="https://modelscope.cn/models/Robbyant/lingbot-map-v2"><img src="https://img.shields.io/badge/%F0%9F%A4%96_Model-ModelScope-800080" alt="Model on ModelScope" height="20"></a>
@@ -457,7 +457,7 @@ Public resource links will be added here as they become available.
 | Resource | Link | Description |
 | :--- | :--- | :--- |
 | Technical Report | [Read the PDF](docs/lingbot-map-v2_paper.pdf) | Reconsolidatable Streaming 3D Reconstruction |
-| <a id="arxiv"></a>arXiv | Coming soon | Preprint and technical report |
+| <a id="arxiv"></a>arXiv | [2611.36099 (PDF)](https://arxiv.org/pdf/2611.36099) | Preprint and technical report |
 | <a id="project-website"></a>Project Website | [Website](https://technology.robbyant.com/lingbot-map-v2) | Project overview and visual results |
 | <a id="hugging-face"></a>Hugging Face | [Geometric Streaming Base Model](https://huggingface.co/collections/robbyant/lingbot-map-v2) | Geometric streaming base model checkpoint and configuration |
 | <a id="modelscope"></a>ModelScope | [Geometric Streaming Base Model](https://modelscope.cn/models/Robbyant/lingbot-map-v2) | Geometric streaming base model checkpoint mirror |
@@ -478,7 +478,17 @@ See the [third-party notices](LICENSES/THIRD_PARTY.md).
 <a id="citation"></a>
 ## 📖 Citation
 
-Citation information will be added with the arXiv release.
+```bibtex
+@misc{chen2026reconsolidatablestreaming3dreconstruction,
+      title={Reconsolidatable Streaming 3D Reconstruction},
+      author={Yihang Chen and Lin-Zhuo Chen and Jian Gao and Jiacheng Dong and Yao Yao and Nan Xue and Xing Zhu and Yujun Shen and Yinghao Xu},
+      year={2026},
+      eprint={2611.36099},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2611.36099},
+}
+```
 
 ---
 

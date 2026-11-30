@@ -100,7 +100,15 @@ def _ensure_skyseg_model(skyseg_model_path: Optional[str]) -> str:
     return str(path)
 
 
-def _create_ort_session(model_path: str, use_gpu: bool = True):
+def _is_gpu_session(session) -> bool:
+    return hasattr(session, "get_providers") and (
+        "CUDAExecutionProvider" in session.get_providers()
+    )
+
+
+def _create_ort_session(
+    model_path: str, use_gpu: bool = True, announce_cpu: bool = True
+):
     if onnxruntime is None:
         raise ModuleNotFoundError(
             "onnxruntime is required for --mask-sky; install with: pip install -e '.[vis]'",
@@ -110,33 +118,63 @@ def _create_ort_session(model_path: str, use_gpu: bool = True):
     options.intra_op_num_threads = 4
     options.inter_op_num_threads = 1
 
-    providers = []
-    if use_gpu and "CUDAExecutionProvider" in onnxruntime.get_available_providers():
-        if hasattr(onnxruntime, "preload_dlls"):
-            try:
-                onnxruntime.preload_dlls()
-            except Exception:
-                pass
-        else:
-            try:
-                import torch  # noqa: F401
-            except ImportError:
-                pass
-        providers.append("CUDAExecutionProvider")
-    providers.append("CPUExecutionProvider")
-
-    try:
+    if not use_gpu:
+        if announce_cpu:
+            print(
+                "Sky segmentation running on CPU (--sky-cpu enabled); "
+                "this may take a long time on long sequences.",
+                flush=True,
+            )
         return onnxruntime.InferenceSession(
+            str(model_path), sess_options=options, providers=["CPUExecutionProvider"]
+        )
+
+    available = onnxruntime.get_available_providers()
+    if "CUDAExecutionProvider" not in available:
+        print(
+            "Warning: CUDAExecutionProvider is unavailable for sky segmentation; "
+            "falling back to CPU, which will take significantly longer.",
+            flush=True,
+        )
+        return onnxruntime.InferenceSession(
+            str(model_path), sess_options=options, providers=["CPUExecutionProvider"]
+        )
+
+    if hasattr(onnxruntime, "preload_dlls"):
+        try:
+            onnxruntime.preload_dlls()
+        except Exception:
+            pass
+    else:
+        try:
+            import torch  # noqa: F401
+        except ImportError:
+            pass
+
+    providers = ["CUDAExecutionProvider", "CPUExecutionProvider"]
+    try:
+        session = onnxruntime.InferenceSession(
             str(model_path), sess_options=options, providers=providers
         )
-    except Exception:
-        if providers != ["CPUExecutionProvider"]:
-            return onnxruntime.InferenceSession(
-                str(model_path),
-                sess_options=options,
-                providers=["CPUExecutionProvider"],
-            )
-        raise
+    except Exception as error:
+        print(
+            f"Warning: Sky segmentation GPU initialization failed ({error}); "
+            "falling back to CPU, which will take significantly longer.",
+            flush=True,
+        )
+        return onnxruntime.InferenceSession(
+            str(model_path),
+            sess_options=options,
+            providers=["CPUExecutionProvider"],
+        )
+
+    if not _is_gpu_session(session):
+        print(
+            "Warning: Sky segmentation could not activate CUDAExecutionProvider; "
+            "falling back to CPU, which will take significantly longer.",
+            flush=True,
+        )
+    return session
 
 
 def run_skyseg(
@@ -370,6 +408,25 @@ def load_or_create_sky_masks(
     skyseg_session = _create_ort_session(resolved_model, use_gpu=use_gpu)
     sky_masks = []
 
+    def _run_segment(fn, *args):
+        nonlocal skyseg_session
+        try:
+            return fn(*args, skyseg_session)
+        except Exception as error:
+            if isinstance(error, (ValueError, OSError)) or not _is_gpu_session(
+                skyseg_session
+            ):
+                raise
+            print(
+                f"Warning: Sky segmentation failed on GPU ({error}); "
+                "falling back to CPU, which will take significantly longer.",
+                flush=True,
+            )
+            skyseg_session = _create_ort_session(
+                resolved_model, use_gpu=False, announce_cpu=False
+            )
+            return fn(*args, skyseg_session)
+
     if sky_mask_visualization_dir is not None:
         os.makedirs(sky_mask_visualization_dir, exist_ok=True)
 
@@ -409,14 +466,22 @@ def load_or_create_sky_masks(
             ):
                 sky_mask = cv2.imread(mask_filepath, cv2.IMREAD_GRAYSCALE)
                 if sky_mask is None or sky_mask.shape[:2] != (image_h, image_w):
-                    sky_mask = segment_sky_from_array(
-                        image_rgb, skyseg_session, image_h, image_w
+                    sky_mask = _run_segment(
+                        lambda img, h, w, sess: segment_sky_from_array(
+                            img, sess, h, w
+                        ),
+                        image_rgb,
+                        image_h,
+                        image_w,
                     )
                     if not cv2.imwrite(mask_filepath, _mask_to_uint8(sky_mask)):
                         raise OSError(f"Failed to write sky mask: {mask_filepath}")
             else:
-                sky_mask = segment_sky_from_array(
-                    image_rgb, skyseg_session, image_h, image_w
+                sky_mask = _run_segment(
+                    lambda img, h, w, sess: segment_sky_from_array(img, sess, h, w),
+                    image_rgb,
+                    image_h,
+                    image_w,
                 )
                 if mask_filepath is not None:
                     if not cv2.imwrite(mask_filepath, _mask_to_uint8(sky_mask)):
@@ -462,9 +527,17 @@ def load_or_create_sky_masks(
             if not refresh_cache and os.path.exists(mask_filepath):
                 sky_mask = cv2.imread(mask_filepath, cv2.IMREAD_GRAYSCALE)
                 if sky_mask is None:
-                    sky_mask = segment_sky(image_path, skyseg_session, mask_filepath)
+                    sky_mask = _run_segment(
+                        lambda p, mp, sess: segment_sky(p, sess, mp),
+                        image_path,
+                        mask_filepath,
+                    )
             else:
-                sky_mask = segment_sky(image_path, skyseg_session, mask_filepath)
+                sky_mask = _run_segment(
+                    lambda p, mp, sess: segment_sky(p, sess, mp),
+                    image_path,
+                    mask_filepath,
+                )
 
             if sky_mask is None:
                 continue

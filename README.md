@@ -18,6 +18,7 @@
   <a href="https://huggingface.co/collections/robbyant/lingbot-map-v2"><img src="https://img.shields.io/badge/%F0%9F%A4%97_Model-HuggingFace-orange" alt="Model on Hugging Face" height="20"></a>
   <a href="https://modelscope.cn/models/Robbyant/lingbot-map-v2"><img src="https://img.shields.io/badge/%F0%9F%A4%96_Model-ModelScope-800080" alt="Model on ModelScope" height="20"></a>
   <br>
+  <a href="https://huggingface.co/spaces/robbyant/lingbot-v2-space"><img src="https://img.shields.io/badge/%F0%9F%A4%97_Demo-HF_Space-FFD21E" alt="Online Demo on Hugging Face Spaces" height="20"></a>
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-CC_BY--NC_4.0-80b918" alt="License: CC BY-NC 4.0" height="20"></a>
 </p>
 
@@ -76,6 +77,7 @@ Compared to **LingBot-Map (V1)**, **LingBot-Map 2.0** substantially reduces long
 <a id="news"></a>
 ## 📰 News
 
+- **2026-11-30** — Launched the online interactive demo on [Hugging Face Spaces](https://huggingface.co/spaces/robbyant/lingbot-v2-space).
 - **2026-11-23** — Added the [evaluation benchmark](benchmark/README.md) with dataset preparation and evaluation instructions.
 - **2026-11-21** — Released the causal streaming inference code. See [Model Download](#model-download) for the geometric streaming base model.
 
@@ -194,7 +196,9 @@ Images are processed in natural filename order. The CLI retains Uniform320 keyfr
 <a id="interactive-demo"></a>
 ## 🖥️ Interactive Demo (`demo.py`)
 
-View Online reconstruction in your browser with [Viser](https://github.com/nerfstudio-project/viser):
+> **Online Demo:** Try LingBot-Map 2.0 directly in your browser on [Hugging Face Spaces](https://huggingface.co/spaces/robbyant/lingbot-v2-space) without local setup.
+
+To run the interactive reconstruction viewer locally in your browser with [Viser](https://github.com/nerfstudio-project/viser):
 
 ```bash
 pip install -e ".[vis]"
@@ -491,6 +495,7 @@ Public resource links will be added here as they become available.
 | <a id="project-website"></a>Project Website | [Website](https://technology.robbyant.com/lingbot-map-v2) | Project overview and visual results |
 | <a id="hugging-face"></a>Hugging Face | [Geometric Streaming Base Model](https://huggingface.co/collections/robbyant/lingbot-map-v2) | Geometric streaming base model checkpoint and configuration |
 | <a id="modelscope"></a>ModelScope | [Geometric Streaming Base Model](https://modelscope.cn/models/Robbyant/lingbot-map-v2) | Geometric streaming base model checkpoint mirror |
+| <a id="online-demo"></a>Online Demo | [Hugging Face Space](https://huggingface.co/spaces/robbyant/lingbot-v2-space) | Interactive browser-based 3D reconstruction demo |
 | Demo Video | [Watch on Hugging Face](https://huggingface.co/datasets/robbyant/lingbot-map-v2-demo/blob/main/demo.mp4) | English streaming reconstruction demo |
 
 ---

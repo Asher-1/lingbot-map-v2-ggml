@@ -3,7 +3,7 @@
 
 <h1>Reconsolidatable Streaming 3D Reconstruction</h1>
 
-<p>LingBot-Map 2.0 · <strong>Geometric Streaming Base Model</strong></p>
+<p>LingBot-Map 2.0 · <strong>Geometric Streaming Base Model (without GCR) </strong></p>
 
 </div>
 

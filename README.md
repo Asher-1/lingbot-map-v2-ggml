@@ -24,6 +24,15 @@
 
 </div>
 
+<a id="news"></a>
+## 📰 News
+
+- **2026-11-30** — Launched the online interactive demo on [Hugging Face Spaces](https://huggingface.co/spaces/robbyant/lingbot-v2-space).
+- **2026-11-23** — Added the [evaluation benchmark](benchmark/README.md) with dataset preparation and evaluation instructions.
+- **2026-11-21** — Released the causal streaming inference code. See [Model Download](#model-download) for the geometric streaming base model.
+
+---
+
 <a id="demo-video"></a>
 
 https://github.com/user-attachments/assets/57b41dfa-0281-4b09-8b57-e2cddf8cb659
@@ -56,8 +65,8 @@ Compared to **LingBot-Map (V1)**, **LingBot-Map 2.0** substantially reduces long
 <details>
 <summary>Click to expand</summary>
 
-- [Demo Video](#demo-video)
 - [News](#news)
+- [Demo Video](#demo-video)
 - [TODO](#todo)
 - [Installation](#installation)
 - [Model Download](#model-download)
@@ -71,15 +80,6 @@ Compared to **LingBot-Map (V1)**, **LingBot-Map 2.0** substantially reduces long
 - [Acknowledgments](#acknowledgments)
 
 </details>
-
----
-
-<a id="news"></a>
-## 📰 News
-
-- **2026-11-30** — Launched the online interactive demo on [Hugging Face Spaces](https://huggingface.co/spaces/robbyant/lingbot-v2-space).
-- **2026-11-23** — Added the [evaluation benchmark](benchmark/README.md) with dataset preparation and evaluation instructions.
-- **2026-11-21** — Released the causal streaming inference code. See [Model Download](#model-download) for the geometric streaming base model.
 
 ---
 
@@ -127,11 +127,27 @@ FlashInfer is included in the package dependencies declared in [`pyproject.toml`
 pip install -e ".[benchmark]"
 ```
 
+<a id="viewer-install"></a>
+
 **5. Install visualization dependencies (optional)**
 
 ```bash
 pip install -e ".[vis]"
 ```
+
+This installs the CPU build of ONNX Runtime for sky segmentation. To run
+`--mask-sky` on CUDA, replace it with the GPU build in the same environment
+after installing `.[vis]`:
+
+```bash
+python -m pip uninstall -y onnxruntime
+python -m pip install onnxruntime-gpu
+python -c "import onnxruntime as ort; print(ort.get_available_providers())"
+```
+
+Look for `CUDAExecutionProvider` in the output. See the
+[ONNX Runtime CUDA requirements](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements)
+for compatible CUDA and cuDNN versions.
 
 ---
 
@@ -198,10 +214,11 @@ Images are processed in natural filename order. The CLI retains Uniform320 keyfr
 
 > **Online Demo:** Try LingBot-Map 2.0 directly in your browser on [Hugging Face Spaces](https://huggingface.co/spaces/robbyant/lingbot-v2-space) without local setup.
 
-To run the interactive reconstruction viewer locally in your browser with [Viser](https://github.com/nerfstudio-project/viser):
+To run the [Viser](https://github.com/nerfstudio-project/viser) demo locally, first
+[install the viewer dependencies](#viewer-install). For faster sky masking on long
+sequences, follow the CUDA setup in that step.
 
 ```bash
-pip install -e ".[vis]"
 python demo.py \
     --checkpoint checkpoints/base-streaming/model_weights.pt \
     --config checkpoints/base-streaming/config.json \
@@ -323,7 +340,7 @@ On first use, the model is downloaded from
 [skyseg](https://huggingface.co/JianyuanWang/skyseg) to
 `~/.cache/lingbot-map2/skyseg.onnx`. Use `--sky-model /path/to/skyseg.onnx` for an
 existing model and `--sky-mask-dir /path/to/cache` to reuse masks. Segmentation
-runs on GPU (CUDA) by default when `onnxruntime-gpu` is available, and falls back
+uses CUDA when the [GPU runtime](#viewer-install) is available, and falls back
 to CPU automatically otherwise. If GPU memory is limited, pass `--sky-cpu` to
 force sky segmentation to run on CPU (note that `--sky-cpu` is significantly
 slower, especially on long image sequences). Segmentation runs on the processed RGB

@@ -240,6 +240,11 @@ def main():
         help="print resolved settings without data access or CUDA",
     )
     parser.add_argument("--scene", action="append")
+    parser.add_argument(
+        "--plot-trajectory",
+        action="store_true",
+        help="render paper-style 2D trajectory plots for long-trajectory protocols after scoring",
+    )
     args = parser.parse_args()
     if args.config:
         if (
@@ -257,8 +262,16 @@ def main():
                 scenes=args.scene,
                 resume=args.resume,
                 dry_run=args.dry_run,
+                plot_trajectory=args.plot_trajectory,
             )
-        except (OSError, ValueError, KeyError, RuntimeError, AssertionError) as error:
+        except (
+            OSError,
+            ValueError,
+            KeyError,
+            RuntimeError,
+            AssertionError,
+            ModuleNotFoundError,
+        ) as error:
             parser.exit(2, f"{error}\nSee benchmark/README.md#data-preparation.\n")
         return
 
@@ -266,7 +279,21 @@ def main():
         parser.error("these pipeline flags require --config")
     if not all([args.plan, args.predictions, args.output]):
         parser.error("provide --config, or --plan --predictions --output")
+    if args.plot_trajectory and load_plan(args.plan)["protocol"]["kind"] != "trajectory":
+        parser.error(
+            "--plot-trajectory applies only to long-trajectory protocols "
+            "(kitti_trajectory, vbr_trajectory, oxford_trajectory)"
+        )
     print(evaluate_run(args.plan, args.predictions, args.output, resume=args.resume))
+    if args.plot_trajectory:
+        from .benchmark.evaluation.visualize import visualize_run
+
+        vis_dir = Path(args.output) / "trajectories"
+        summary = visualize_run(args.plan, args.predictions, vis_dir)
+        print(
+            f"Saved trajectory plots ({summary['plotted_scenes']} scenes) to {vis_dir}",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":

@@ -39,6 +39,11 @@ def main():
         action="store_true",
         help="with --resume, archive incomplete attempts and restart only those scenes",
     )
+    parser.add_argument(
+        "--plot-trajectory",
+        action="store_true",
+        help="render paper-style 2D trajectory plots for long-trajectory protocols after inference",
+    )
     args = parser.parse_args()
     if args.config:
         if (
@@ -61,8 +66,16 @@ def main():
                 resume=args.resume,
                 dry_run=args.dry_run,
                 retry_failed=args.retry_failed,
+                plot_trajectory=args.plot_trajectory,
             )
-        except (OSError, ValueError, KeyError, RuntimeError, AssertionError) as error:
+        except (
+            OSError,
+            ValueError,
+            KeyError,
+            RuntimeError,
+            AssertionError,
+            ModuleNotFoundError,
+        ) as error:
             parser.exit(2, f"{error}\nSee benchmark/README.md#data-preparation.\n")
         return
 
@@ -76,6 +89,11 @@ def main():
     plan = load_plan(args.plan)
     if plan["protocol"]["kind"] == "dense" and not args.depth:
         parser.error("dense reconstruction requires --depth")
+    if args.plot_trajectory and plan["protocol"]["kind"] != "trajectory":
+        parser.error(
+            "--plot-trajectory applies only to long-trajectory protocols "
+            "(kitti_trajectory, vbr_trajectory, oxford_trajectory)"
+        )
     rows = plan["scenes"]
     if args.scene:
         if set(args.scene) - {r["name"] for r in rows}:
@@ -101,6 +119,15 @@ def main():
             model, row, plan["protocol"], output / row["name"], plan["plan_id"], code_id
         )
         print(f"Completed {row['name']}", flush=True)
+    if args.plot_trajectory:
+        from .benchmark.evaluation.visualize import visualize_run
+
+        vis_dir = output.parent / "trajectories"
+        summary = visualize_run(args.plan, output, vis_dir, scenes=args.scene)
+        print(
+            f"Saved trajectory plots ({summary['plotted_scenes']} scenes) to {vis_dir}",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":

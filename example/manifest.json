@@ -13606,6 +13606,2586 @@
       ],
       "source_url": "https://www.cvlibs.net/datasets/kitti/eval_odometry.php",
       "license": "CC-BY-NC-SA-3.0"
+    },
+    {
+      "name": "oxford_keble_college_05",
+      "frames": 320,
+      "persistent_frames": 320,
+      "input_wh": [
+        512,
+        384
+      ],
+      "source_sequence": "keble-college-05",
+      "source_camera": "cam0",
+      "source_frame_count": 11544,
+      "distribution": "hosted_archive",
+      "selection": "Uniform320",
+      "keyframe_interval": 1,
+      "files": [
+        {
+          "file": "oxford_keble_college_05/000000.png",
+          "frame_id": 0,
+          "sha256": "5b08217096df0b54795e9ae865e62effb5105a9391b3847d76b3bf02018accb9",
+          "bytes": 1382775,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000001.png",
+          "frame_id": 1,
+          "sha256": "415db27f7491dd66292f94cd4a6cad917748ccc98e73736d13b4d3f1f9535736",
+          "bytes": 1387343,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000002.png",
+          "frame_id": 2,
+          "sha256": "18d4dda280cee7574d76ecefc2ed5601719857c434b7dfcd05ff7d2aae08a648",
+          "bytes": 1386806,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000003.png",
+          "frame_id": 3,
+          "sha256": "556d2ad9c5b0576e7ad3fa75d111b4e6b8f163d583ff47a7c40d68d6eb2f6222",
+          "bytes": 1382824,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000004.png",
+          "frame_id": 4,
+          "sha256": "067d3680c026c72f5c710b5f2a3b6523827458b87dcce46922ac080d866cd9cb",
+          "bytes": 1378426,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000005.png",
+          "frame_id": 5,
+          "sha256": "20b97d5a5899ccf7d25909ea7306369d46e9f56a3f8c78e608f9c5f5ef41fadf",
+          "bytes": 1378303,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000006.png",
+          "frame_id": 6,
+          "sha256": "c4f866d46d46d398aaa9e1e77e8c1dd800d479046bdc1ec034d51f7e33e87122",
+          "bytes": 1376594,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000007.png",
+          "frame_id": 7,
+          "sha256": "be4022ecb9baaaa7c45836c97155f1fba9a7612d4ea65b0040f957f2473d023e",
+          "bytes": 1377479,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000008.png",
+          "frame_id": 8,
+          "sha256": "e33481bc0c9532ebc011c3d988445f1aa90756bdda781192d8cad965123ceaef",
+          "bytes": 1374854,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000045.png",
+          "frame_id": 45,
+          "sha256": "21208ff10295712848d0c7bd0e267b049071684d2949e90ed9bf58565303e75d",
+          "bytes": 1361239,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000082.png",
+          "frame_id": 82,
+          "sha256": "44f2d3bab6fcb78ec3bc9a2482bd8633591615b925ba4a3ecc53a142b25d5523",
+          "bytes": 1355293,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000119.png",
+          "frame_id": 119,
+          "sha256": "3555d33a089d909c1b30d3eb89273406b284b9241b72446503edc278a712f12c",
+          "bytes": 1288659,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000156.png",
+          "frame_id": 156,
+          "sha256": "fce4b4c96dd38f1a21aac1cb024ec7f6eb7beb3204af8dffea05ea2169211cda",
+          "bytes": 1501210,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000193.png",
+          "frame_id": 193,
+          "sha256": "d011783ae407ec345b9c6ebf9859dd0ae3da03417845d502e2d82a45a9410331",
+          "bytes": 1790606,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000230.png",
+          "frame_id": 230,
+          "sha256": "b8be756147eab744d2b7b8df0c899175411de28c8124437f71ead823b43c0367",
+          "bytes": 1751335,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000267.png",
+          "frame_id": 267,
+          "sha256": "06e7e1f393cfbee239df99a999f267f7da73c30f5fa63d672e24f6c1b2e4058f",
+          "bytes": 1935076,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000304.png",
+          "frame_id": 304,
+          "sha256": "00e5e6ca520a4ca152513a3c730e25ae7470ebc9591e0bbacb72075d90273c96",
+          "bytes": 1929628,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000341.png",
+          "frame_id": 341,
+          "sha256": "746399233f34f137efd811810c17786a37fac286db1120c6a923fd724398e2a0",
+          "bytes": 1913100,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000378.png",
+          "frame_id": 378,
+          "sha256": "4946d515b816bfd56a15ff647114dbe4989a1f7948dcecebc5ededf629a96126",
+          "bytes": 2060461,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000415.png",
+          "frame_id": 415,
+          "sha256": "84f65d29037d04c83c11456aacdc453e3e91e8f01edb4483745f7346ecf2b351",
+          "bytes": 2045759,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000452.png",
+          "frame_id": 452,
+          "sha256": "dec09e515b2e742a708a3d15e90be21fa29d16d8e1cb34c4a11141b26df10719",
+          "bytes": 1903941,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000489.png",
+          "frame_id": 489,
+          "sha256": "9dec3358960e7383209a82512c6270c1e88ed86e0c352c8d322c5d5594a467b2",
+          "bytes": 2082510,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000526.png",
+          "frame_id": 526,
+          "sha256": "d9765bb6d99a9af9e2fca8829595dfbc332fbcc57c76296cbf0839359e5d4921",
+          "bytes": 2073247,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000563.png",
+          "frame_id": 563,
+          "sha256": "97bbd14cc2b6da93baabdaaec2c102d7bbde372fa6856817a58e7bd1a52889b8",
+          "bytes": 1575764,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000600.png",
+          "frame_id": 600,
+          "sha256": "79b0035d21e253820eba867a49c6220953249d59e9598b3e52bcc18dfaf48b2f",
+          "bytes": 1347408,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000637.png",
+          "frame_id": 637,
+          "sha256": "69136ab81c3c9fab0239de7d5b8149614a93aa291fc27e200d76c71f334097a9",
+          "bytes": 1558288,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000674.png",
+          "frame_id": 674,
+          "sha256": "56e571303e4cf2fbe69c52afa9ff536800101b4c3a361e39133a6e199f817d49",
+          "bytes": 1617315,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000711.png",
+          "frame_id": 711,
+          "sha256": "4b333b5ad8d7049e5dc372d949c84da6507a73e889c4df69307a0abef81ac58b",
+          "bytes": 1288545,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000748.png",
+          "frame_id": 748,
+          "sha256": "2ab5da242d82515ed334865b3b7c50f1c0463b2226c68a27abbfb081fac6361d",
+          "bytes": 1363872,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000785.png",
+          "frame_id": 785,
+          "sha256": "9a32325fd23ef92836f3101c51e9fc1b860d9947b4cb06d71909ce04ff964b5c",
+          "bytes": 1375817,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000822.png",
+          "frame_id": 822,
+          "sha256": "6f8bed387e91090c6e62d369b92e55a700542af81b5640d5ac48f261150e4a44",
+          "bytes": 1422080,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000859.png",
+          "frame_id": 859,
+          "sha256": "bb244416c2391dab492b9ceb28cbca0212885322ec44ed83d391de9235d376f8",
+          "bytes": 1496057,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000896.png",
+          "frame_id": 896,
+          "sha256": "39bca53b054197c1bbcfd6543dcd768323b41bd199256f1218a3ca7c446fc138",
+          "bytes": 1574549,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000933.png",
+          "frame_id": 933,
+          "sha256": "934b8f6c0209e9367dda2177cffeb7b53b3c6ae949800e3efc5ccfabd5cc1e3d",
+          "bytes": 1501651,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/000970.png",
+          "frame_id": 970,
+          "sha256": "c607ca870475b795aa6384b33a8e456ff96368279a6c2581b5f99b66d22b8bbd",
+          "bytes": 1549388,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001007.png",
+          "frame_id": 1007,
+          "sha256": "0dfdd6b86190f7a246f0ab9fb27ad2f9b664844c99ff07007e85cc9482658060",
+          "bytes": 1644459,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001044.png",
+          "frame_id": 1044,
+          "sha256": "bc1bdfce514dfb2875392dc593912f495e8fc5aa02a1b9e3fb60f8b7a9d0d224",
+          "bytes": 1613351,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001081.png",
+          "frame_id": 1081,
+          "sha256": "a8a691b31495bef11818db2ce081cc4dd3fd19ae1be84bdafa5a31f308217291",
+          "bytes": 1652374,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001118.png",
+          "frame_id": 1118,
+          "sha256": "97022c073100541335ab992a86200a9b080be213cb0614c81aea246bd43584a8",
+          "bytes": 1545631,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001155.png",
+          "frame_id": 1155,
+          "sha256": "41b902add21179f0d211c1efcff13c610687531e3643401c1f2ebd5d24220526",
+          "bytes": 1694698,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001192.png",
+          "frame_id": 1192,
+          "sha256": "7d493ae446b4f161fd7c463d16472d51ce8a3d23cce3472c343909c9abb2315f",
+          "bytes": 1718782,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001229.png",
+          "frame_id": 1229,
+          "sha256": "9c18cc96e5e5cfece8fe4996b0ee525233012bb6091502ab26ab0c8d4b2d00a1",
+          "bytes": 1794204,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001266.png",
+          "frame_id": 1266,
+          "sha256": "b3031d0080485fc903de99e5819c29e7889c421955d2f7980b0a9b30b87d0e14",
+          "bytes": 1827406,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001303.png",
+          "frame_id": 1303,
+          "sha256": "606aa92c46e93e70142664d9104afa74388d94bd253b483bcb22bcb801c74c23",
+          "bytes": 1833404,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001340.png",
+          "frame_id": 1340,
+          "sha256": "bce795275305c18b5452d01477cea3288bacfd7f77d3a6acba5e8b8cb5aa337a",
+          "bytes": 1870130,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001377.png",
+          "frame_id": 1377,
+          "sha256": "83000e524a15cbfbbcf87a93f7fa4f3b7aaaf2f67156bf78ec993a466637a458",
+          "bytes": 1801611,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001414.png",
+          "frame_id": 1414,
+          "sha256": "79b6250fdf4ee8e5777ae6c99a6b282b4f902dd67895d8766530fa6dcb592205",
+          "bytes": 1960252,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001451.png",
+          "frame_id": 1451,
+          "sha256": "4178ba82826b54e7b2cf9e1bd7c2a1c69fe1c0dcb88c6d1c25ff65d7780c05e8",
+          "bytes": 2068229,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001488.png",
+          "frame_id": 1488,
+          "sha256": "912760b9cbeee3cc94ceebdad70069d6fb521ba36456d71c50d4c345de29f1cc",
+          "bytes": 2136421,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001525.png",
+          "frame_id": 1525,
+          "sha256": "26ba96b7c948bc5a39057e0d137e16b83df2805ce0262347d8cb2b5cbbce5c73",
+          "bytes": 2123773,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001562.png",
+          "frame_id": 1562,
+          "sha256": "1bf84a197f989bf0d92fdd032d4d4466c35e6d63ce8a1a25c3b44052d2303643",
+          "bytes": 2396374,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001599.png",
+          "frame_id": 1599,
+          "sha256": "b87a25533d64385143fcc52da9adb1d3dc59da91a0d915a9c0b3030583e67ae1",
+          "bytes": 2373529,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001636.png",
+          "frame_id": 1636,
+          "sha256": "d255d176279f7df95ec42867dfbb14ce454efaf413fda27b0c65bb7fe44b0073",
+          "bytes": 2376346,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001673.png",
+          "frame_id": 1673,
+          "sha256": "a91ff823c9098d87ff578882cef5e988d04ff1ad9942f6cb88f493903cb67306",
+          "bytes": 2360335,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001710.png",
+          "frame_id": 1710,
+          "sha256": "896f8c51a8268ccb3657f71b43e7f877984e9ee9492f136017753e7170c4c80f",
+          "bytes": 2173646,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001747.png",
+          "frame_id": 1747,
+          "sha256": "cf9b6b1a33d5ac04ac38eae33299c6611bb46f673ea9b5531b00c73c9ce7663c",
+          "bytes": 2170902,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001784.png",
+          "frame_id": 1784,
+          "sha256": "0e29fbfffe17abbdd24522f2795eaf34d73de99c6acfa33ed5cb886fe83ef375",
+          "bytes": 2168871,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001821.png",
+          "frame_id": 1821,
+          "sha256": "a02354ac841c890892e6854e02e5f8912fe05f1f272aa317a5ac1a45a86da13f",
+          "bytes": 2172594,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001858.png",
+          "frame_id": 1858,
+          "sha256": "9897e8065f981d99c759a395958b5baec10998329cf9658b7e4e656ccd0d3b68",
+          "bytes": 2000241,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001895.png",
+          "frame_id": 1895,
+          "sha256": "b6e8ba68918df9d573feed148e7d98a35c74aed43b09834005b838a2e87aa4fa",
+          "bytes": 1970983,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001932.png",
+          "frame_id": 1932,
+          "sha256": "b030a66bf70dcd3442f1ee884374b5bf99757b255033d8211f5ff7c0aca751bc",
+          "bytes": 1878814,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/001969.png",
+          "frame_id": 1969,
+          "sha256": "9855cc125a70d058d561880a15dc3e7aecf6f4fa4c2bcbd63c008901b9164888",
+          "bytes": 1907373,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002006.png",
+          "frame_id": 2006,
+          "sha256": "74af773c5dfa975e157bfbebfb17989c0bbf58f34ec9f396af011ca0904210c1",
+          "bytes": 1946822,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002043.png",
+          "frame_id": 2043,
+          "sha256": "2751370d972dce1c1d2b5ae07ea6a470fe3e3d8b6eaa953ee071ea18ea80189e",
+          "bytes": 2061097,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002080.png",
+          "frame_id": 2080,
+          "sha256": "fe95fd0e36e773af31bb6402dc12b408deaac542f829031cf22b78f07737d586",
+          "bytes": 2029579,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002117.png",
+          "frame_id": 2117,
+          "sha256": "d9dd74d29e46b062f0821a9f3fda2c9a1b7244f1aa094c47686ed38c415c855a",
+          "bytes": 2102355,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002154.png",
+          "frame_id": 2154,
+          "sha256": "9d3f0cc44b8b585027a8829c641a0f54789436e462c63d26f13cb9c9629d597b",
+          "bytes": 2208046,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002191.png",
+          "frame_id": 2191,
+          "sha256": "69004c86966af51ea89b950240677e175d23e83b9f76e5be3ce4f80f8090b763",
+          "bytes": 2119066,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002228.png",
+          "frame_id": 2228,
+          "sha256": "b168f7d09221eb5fa71261415f5db6239c2e305634363099ee82a9f765f8b182",
+          "bytes": 2194083,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002265.png",
+          "frame_id": 2265,
+          "sha256": "a7799028e6299c4d9388cbc9233ec03f87a5cf4202d94025f8873c686616ca43",
+          "bytes": 2344427,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002302.png",
+          "frame_id": 2302,
+          "sha256": "0d9f7a2003c5aab1a67952727908a99a1321c2ab8076e54e9cbf429452d46efa",
+          "bytes": 2190869,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002339.png",
+          "frame_id": 2339,
+          "sha256": "b6fbaba0e57e33495855ed7b41db88a566ad3fa3b51ac480e36b1655bd508fe2",
+          "bytes": 2224825,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002376.png",
+          "frame_id": 2376,
+          "sha256": "e617beb5eed6415b906fb748994ecdb1d30c2e355206e9964944456e53aad011",
+          "bytes": 2207216,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002413.png",
+          "frame_id": 2413,
+          "sha256": "061bb2f3de4fab26269e75d10a13b101448a046a761a7850d9ea398da11588c0",
+          "bytes": 1739447,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002450.png",
+          "frame_id": 2450,
+          "sha256": "07b0eb4eb4b16ae1b674cd942a358344790e192520e22ff044eb30e742c1d8c0",
+          "bytes": 1391354,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002487.png",
+          "frame_id": 2487,
+          "sha256": "ed447cfd04b57cfc4e3434480cb78dc3172abe8144dab5030f7e50579c95e4e8",
+          "bytes": 1529435,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002524.png",
+          "frame_id": 2524,
+          "sha256": "19192062d59c88b8a6915f2b6806046a2d823c3766efe23172ce18170f6eeced",
+          "bytes": 1651869,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002561.png",
+          "frame_id": 2561,
+          "sha256": "aefa0226359d0b4ae66d6b957608cae6329819f68416b03009b2494aaf957083",
+          "bytes": 1699825,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002598.png",
+          "frame_id": 2598,
+          "sha256": "ba9ff6dc59c14b5373c677a988234ced115b99a90847f2c5af3fa71b8e4b427c",
+          "bytes": 1491886,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002635.png",
+          "frame_id": 2635,
+          "sha256": "7b5c64d1f42bba539f21a01942494e1ab2e0051b3d49c35ea107b1da0d266d43",
+          "bytes": 1555441,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002672.png",
+          "frame_id": 2672,
+          "sha256": "cf67d887d7d8918a257b2e7bcee3b775ee2ee16bce45e8f6c29b9f15c4b8748b",
+          "bytes": 1788417,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002709.png",
+          "frame_id": 2709,
+          "sha256": "852de818915ff7c13a4049736a8fc01e95f789b78e452a7e38aae03cd4a49e7d",
+          "bytes": 1825274,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002746.png",
+          "frame_id": 2746,
+          "sha256": "298174deca3964c0665a1b3a682848ab2f4c6bc16a3809cb140ff636e7f8ec4c",
+          "bytes": 1924079,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002783.png",
+          "frame_id": 2783,
+          "sha256": "9374969277b64b373c16ce8262d8b08d2e1985a2233aaca4472a15a5b17bbf36",
+          "bytes": 2115575,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002820.png",
+          "frame_id": 2820,
+          "sha256": "3e84c2d90b7c09d8f27770fc34aba09db0ab3e934b5924f98c8d6defc9bf4175",
+          "bytes": 2228784,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002857.png",
+          "frame_id": 2857,
+          "sha256": "c51b929b5b89ddcd0a5a98f706c0768fd783b2fada9fbf8132568f3628ddf46b",
+          "bytes": 2191132,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002894.png",
+          "frame_id": 2894,
+          "sha256": "e26f52f2c6c20b1dc358911209c8c4d0bbe94f8ce72ee8344b102d5a07edc1be",
+          "bytes": 2177373,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002931.png",
+          "frame_id": 2931,
+          "sha256": "9800f8b8d8b7ec6b9ba549fdb093e5b5cf8be28d404242d31f85f2b79f81ae9f",
+          "bytes": 2346302,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/002968.png",
+          "frame_id": 2968,
+          "sha256": "20ea7ce4b4ab1092336a7e5b86e2794a61158308685d66802827bfed47cc8d4d",
+          "bytes": 2333278,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003005.png",
+          "frame_id": 3005,
+          "sha256": "019f660d2890bb1342533a9a7ec1fd593ccc8c1d5ef79a74cc58892c45929395",
+          "bytes": 2232023,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003042.png",
+          "frame_id": 3042,
+          "sha256": "8ef3d1dee3484d3a529a95a7ff6283a3355aaf068920961e13a935c8aa2b8fb6",
+          "bytes": 2152640,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003079.png",
+          "frame_id": 3079,
+          "sha256": "d08fad32982680b3338b0c436798f49cb67ecf568d662be1d526b942110640b0",
+          "bytes": 2170484,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003116.png",
+          "frame_id": 3116,
+          "sha256": "b3b2eaf372e83571e31c9aa4cee0d909c1bc92fb36666adb13a56109ce502308",
+          "bytes": 2291505,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003153.png",
+          "frame_id": 3153,
+          "sha256": "5c2867e57dc151f4408ebbcadb3e8ecd6819d7bbcfef4abd251a826c5331e7e3",
+          "bytes": 2137263,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003190.png",
+          "frame_id": 3190,
+          "sha256": "f82436bbc4ee2fd55ed01b1b625c7027d44173a805ac1a66a7698b920f6fa8b6",
+          "bytes": 2248053,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003227.png",
+          "frame_id": 3227,
+          "sha256": "77f96a8f46ba28389dca7fa00ff0144321fee00b112b4af4b394b7e441b15d20",
+          "bytes": 2099042,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003264.png",
+          "frame_id": 3264,
+          "sha256": "21afb92e34169eb17657362c280f2206372e640dc0c2ff4a3d00db2ef4417f99",
+          "bytes": 2041577,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003301.png",
+          "frame_id": 3301,
+          "sha256": "4c0e5ac665c40ad1dac11845550addf82cf8aef7a0cf58713cdf792156196199",
+          "bytes": 1986345,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003338.png",
+          "frame_id": 3338,
+          "sha256": "db42edfef4316108d5a7ba72590a95332b01dc7cc7f811638ea08564785d126c",
+          "bytes": 1790204,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003375.png",
+          "frame_id": 3375,
+          "sha256": "3061983030c7eab623193978820dc11961606135d61699336c65cdc387149218",
+          "bytes": 1263425,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003412.png",
+          "frame_id": 3412,
+          "sha256": "7e96daf6349a49a93fdf1166cfe8067547588a9e97aa961f4963a55312f7b5c7",
+          "bytes": 1066206,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003449.png",
+          "frame_id": 3449,
+          "sha256": "87cdcba9d43f87fef361eced7f0cb59b5827c55200e51508b4a3c62e06ad1f3f",
+          "bytes": 518920,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003486.png",
+          "frame_id": 3486,
+          "sha256": "5e674aae9df4f2e33021a01e6614a2097f244c3d74ae72a46ebd71720b3beb38",
+          "bytes": 433015,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003523.png",
+          "frame_id": 3523,
+          "sha256": "c7e8b71da14b1b25982d907a7cc5b92d7fda360699a4c8ba104c545a6ac068bf",
+          "bytes": 382775,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003560.png",
+          "frame_id": 3560,
+          "sha256": "a21af5cf729d1781444ae0a96847ed582fd162b8a22d7ba3736e7f73b2c7d623",
+          "bytes": 417083,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003597.png",
+          "frame_id": 3597,
+          "sha256": "6bda9dc2385e92eb0136640454b5ba498af5d5a186c483101f6481cfc3c9c9cf",
+          "bytes": 427843,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003634.png",
+          "frame_id": 3634,
+          "sha256": "270dff6313fc4c83903ca0bf0839259cb2f922705461de2027c91f9ffbcd60ac",
+          "bytes": 422603,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003671.png",
+          "frame_id": 3671,
+          "sha256": "18816da6a290fed49ec550d4815ebd4070591fa422adbfe8a209893d6b1f0761",
+          "bytes": 481999,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003708.png",
+          "frame_id": 3708,
+          "sha256": "d2be617efb5363e3dfb59e31b38284e48c15c6f3d10bdec500e1d9975e96bc7e",
+          "bytes": 620573,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003745.png",
+          "frame_id": 3745,
+          "sha256": "f33aab8bbd7d3d88085fe947ef1c5fcd91947282e33c3766f030019d61263746",
+          "bytes": 1054799,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003782.png",
+          "frame_id": 3782,
+          "sha256": "056a46264c5e17ef9096d7ef8af58eb7e06b2760f82ddecbf88956c92d8b0c99",
+          "bytes": 1131144,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003819.png",
+          "frame_id": 3819,
+          "sha256": "d36fffd0662a126072eec91b3f05aa399bb2327479cefc6ce20e6173346af7fe",
+          "bytes": 1285086,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003856.png",
+          "frame_id": 3856,
+          "sha256": "a616242e33d05edaa4532ff499e04bb0859f14b2d406fdcfbcb5cef13449588d",
+          "bytes": 1100360,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003893.png",
+          "frame_id": 3893,
+          "sha256": "7894ddafd2c1a00bc9caf78462a35a329dd2db11dd0e0ed68b710c785df9c492",
+          "bytes": 853283,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003930.png",
+          "frame_id": 3930,
+          "sha256": "26cc6227b9c6c9496c18896ea28a1a5c002cc5461d696fa5da35ba1a53812f3b",
+          "bytes": 751757,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/003967.png",
+          "frame_id": 3967,
+          "sha256": "5b05bccfa30f9c98f63a36917b91afd3ef171b63079b781f67c662b0f8c548c4",
+          "bytes": 587433,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004004.png",
+          "frame_id": 4004,
+          "sha256": "58dfa36b1da43b4d754d2013af31e73d313b1c25a462361e0e357bb551932459",
+          "bytes": 494203,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004041.png",
+          "frame_id": 4041,
+          "sha256": "60941545475b4a5cf4430e6bb7d32daf1fc1362103f0196aaa8a2507ebd66d4d",
+          "bytes": 495641,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004078.png",
+          "frame_id": 4078,
+          "sha256": "cc335e03a22145fd35212375b0da774bd6e445599e3ae3210947406ac099b31b",
+          "bytes": 461158,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004115.png",
+          "frame_id": 4115,
+          "sha256": "23d7c4ecc1918cb62bc0c749d2aca8dfe90a76d3b2ca28dc052f54cc951c96ed",
+          "bytes": 1090886,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004152.png",
+          "frame_id": 4152,
+          "sha256": "9416acbc81eea8479ae0d592a766c7648720bc837b91b5db4b2b5336a947fa7f",
+          "bytes": 1211491,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004189.png",
+          "frame_id": 4189,
+          "sha256": "a445f6b8cec9b63b06ef79f72180ff5af8d96dfe5951d8f55648e2eb3c891c93",
+          "bytes": 1137789,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004226.png",
+          "frame_id": 4226,
+          "sha256": "7f153a5513653abca9ef05562987e9baa75389669a48029a7557d27b6fafb236",
+          "bytes": 1047474,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004263.png",
+          "frame_id": 4263,
+          "sha256": "355d94c82c40fc7dadb60cb5f661dbf73bf8e30eaa19dac123001892ae668681",
+          "bytes": 1342074,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004300.png",
+          "frame_id": 4300,
+          "sha256": "8041ed87341ccc71521a29b645d50a264c25e3b39262e8e63e94ccdea1bde3a2",
+          "bytes": 1420621,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004337.png",
+          "frame_id": 4337,
+          "sha256": "3857511748dc0922f67241bd62d16ac1bbb15e611f83c0db0cc4cc32eeb2da83",
+          "bytes": 1589655,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004374.png",
+          "frame_id": 4374,
+          "sha256": "ce4decdf91f36dbbd287482e4b456e43604e88b29bec3e17e2d2e13561603377",
+          "bytes": 1831016,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004411.png",
+          "frame_id": 4411,
+          "sha256": "0da5d10d3ed6241652b365c0e1bb414cce4ca03f7e83e897cd5c2c6dcc631a62",
+          "bytes": 1695805,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004448.png",
+          "frame_id": 4448,
+          "sha256": "9fa98d584af906ec4565f9ce55b67ccafb22bb4dc55d94521becd5e709cf036d",
+          "bytes": 1432945,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004485.png",
+          "frame_id": 4485,
+          "sha256": "2fd42fddf23e73bfa411bc359f8b33db960b39a4d8cb328ff1e3a24332091c9d",
+          "bytes": 1809392,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004522.png",
+          "frame_id": 4522,
+          "sha256": "aa397d9b45f6d49556a22d25948512d4a682fbf0d2c4ff3614a22a11ab352b35",
+          "bytes": 1907535,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004559.png",
+          "frame_id": 4559,
+          "sha256": "f86762818ecb4b803a519e0923e3b61380ee6c9179ccc59638f4123c2ffca3dd",
+          "bytes": 1777512,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004596.png",
+          "frame_id": 4596,
+          "sha256": "74dcf25453efd0cf8d0cc5bf80a0ad57d9b83e1ed55277d3f9ed77c8f1efa1ba",
+          "bytes": 1757846,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004633.png",
+          "frame_id": 4633,
+          "sha256": "e6cc2c164709f7438fe39cf2a53342c9f05bdfcf360344acefbce6dc8c14b982",
+          "bytes": 1765127,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004670.png",
+          "frame_id": 4670,
+          "sha256": "bae66a0dec6c4cfeb8d1f396fbbdbe6f58ed92137ec715f7684fc11fd4ab74b6",
+          "bytes": 1848981,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004707.png",
+          "frame_id": 4707,
+          "sha256": "b852f126e306664560ede35a20af4b82a2662acef198d5e280486536daa2d4e3",
+          "bytes": 1800278,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004744.png",
+          "frame_id": 4744,
+          "sha256": "6b681b23e2f42d36b3840386b514794b91d5ada42bad8fdd42b98be9e5b6bffe",
+          "bytes": 1885486,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004781.png",
+          "frame_id": 4781,
+          "sha256": "eac2cdf24ad66d537c421a575ef91973eb5c2536bbdc2e8eeaa89b258ab0649f",
+          "bytes": 1867728,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004818.png",
+          "frame_id": 4818,
+          "sha256": "1ddc684b133cfb0667572fd62ccf60752db490390e812c09c904fd3f35cf1809",
+          "bytes": 1954217,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004855.png",
+          "frame_id": 4855,
+          "sha256": "314217faf421dfb9b809edb42439e3e8cae0d305474dfedc20ef2d4d78cc0c31",
+          "bytes": 2030412,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004892.png",
+          "frame_id": 4892,
+          "sha256": "ad066c5abd5fc920800f1b9f4a1a4fad89e5e0b288f73d7f77bd57bf53c54e7a",
+          "bytes": 2032016,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004929.png",
+          "frame_id": 4929,
+          "sha256": "c6ef73cc11c53c4f9edbeae19a4d5ba2c0da94013335d773d3a35bbaa288d035",
+          "bytes": 2127890,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/004966.png",
+          "frame_id": 4966,
+          "sha256": "102fa1156ebdfb9350722619459cc7049b1ab64598c95c41c3ab6bd486905cbd",
+          "bytes": 2035408,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005003.png",
+          "frame_id": 5003,
+          "sha256": "787cf575c1f4a30599ececb1c1f847dd4db3a7bdd435ffd2c390f55cdc04095c",
+          "bytes": 1985563,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005040.png",
+          "frame_id": 5040,
+          "sha256": "3f3d944a0c65e2be894d076c83bba8879eeb86ddc428133cfe67cb486062f223",
+          "bytes": 2007210,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005077.png",
+          "frame_id": 5077,
+          "sha256": "ede61b765dc6b8be2e37bcb004e06beea5b1b539757902df8d42b214d252d1bd",
+          "bytes": 1933524,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005114.png",
+          "frame_id": 5114,
+          "sha256": "7593b7261e2c627b504b29fcfde7bf6f4d2247691fed3ecac60e653c2759be05",
+          "bytes": 1955920,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005151.png",
+          "frame_id": 5151,
+          "sha256": "31abd24f7f8c12333fdd46682670a8daff53231246c623c87a80f4008f3a6dbe",
+          "bytes": 1893398,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005188.png",
+          "frame_id": 5188,
+          "sha256": "69d06e278f3a3324a518be45a000ac8994349620321955dcb8c5596de4ca0208",
+          "bytes": 1993165,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005225.png",
+          "frame_id": 5225,
+          "sha256": "0f25de5d8b997548dcbf0c1e1925faa2c29b3fd9fe5f357c3ec04b892d6b34b2",
+          "bytes": 2009852,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005262.png",
+          "frame_id": 5262,
+          "sha256": "b2d1e3a32858c356fcd63663ed36a7f0aa8bd793609906e7be1aa51221536b3a",
+          "bytes": 2079581,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005299.png",
+          "frame_id": 5299,
+          "sha256": "95908943970139900a5c8543fe05cbc79f9f0bcc4a93844a6d6b55e09330cdd0",
+          "bytes": 2080681,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005336.png",
+          "frame_id": 5336,
+          "sha256": "9678fb2b3a625959348d339579717224ec8940a72a411c2b239aa9bdb1fa6a6f",
+          "bytes": 2108719,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005373.png",
+          "frame_id": 5373,
+          "sha256": "de09db501f6c1e0ad4637a6c32efa0a7c98a31ab0ddbef5882207cf72b46e132",
+          "bytes": 2054421,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005410.png",
+          "frame_id": 5410,
+          "sha256": "1b3c86d0777c77502c500e63cac745532c1c8c0562e7d12730d500419fce5e33",
+          "bytes": 2081545,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005447.png",
+          "frame_id": 5447,
+          "sha256": "2ea2c6b69f168732c12332999a8208adf57c84877a905d5a82b1b037396328d3",
+          "bytes": 2164497,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005484.png",
+          "frame_id": 5484,
+          "sha256": "5b26f18a3da6b424d3e6cfa80b68bb664265bbd619fb7abb738d98aa2e63a07b",
+          "bytes": 2088128,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005521.png",
+          "frame_id": 5521,
+          "sha256": "9cad7e5a3a4b2b1be4c6ab87ceacec58711d36909b3872f3a2904d765315719d",
+          "bytes": 1996156,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005558.png",
+          "frame_id": 5558,
+          "sha256": "c6ccd3ba54d6fcd3b8b23b51acfa383027a6e83d7d871a05d8be5e426956f764",
+          "bytes": 1939902,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005595.png",
+          "frame_id": 5595,
+          "sha256": "cf82e02ade7bbd5b535942ad5d5b73edc327a07b6947e9177b475f419324466e",
+          "bytes": 2129560,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005632.png",
+          "frame_id": 5632,
+          "sha256": "85e6735e4fe4c41f3512797268cf337de1b4788021acee139293fd02599570d9",
+          "bytes": 2207985,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005669.png",
+          "frame_id": 5669,
+          "sha256": "744f4d5b06c110eb5cfa40167679564226b62fd7d887daf2b894a08b246d34b8",
+          "bytes": 2118695,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005706.png",
+          "frame_id": 5706,
+          "sha256": "06f818370d0233be3c97b4aa8aba1a156baee43fb1a0b960fab4b758fbdf8a0d",
+          "bytes": 2138005,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005743.png",
+          "frame_id": 5743,
+          "sha256": "effdd752a2d6c6d7a3e0cc126ce20f6a3d5b516309804e26ecd6aa891bbade79",
+          "bytes": 2144845,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005780.png",
+          "frame_id": 5780,
+          "sha256": "7e94af39b200bff17d5e45603ff11e6aff8d7aa08dde9c031a7686510f154058",
+          "bytes": 2188135,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005817.png",
+          "frame_id": 5817,
+          "sha256": "9755047d2f6b6391c1ca940d607054c080fe64e45db40302383a73ec82b16d8a",
+          "bytes": 2152221,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005854.png",
+          "frame_id": 5854,
+          "sha256": "c242cc8ce72be322725117f0478020d399ac57f905524d435096784280a85e64",
+          "bytes": 2141420,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005891.png",
+          "frame_id": 5891,
+          "sha256": "1a6bb7d7530722bf6f6ef598cfa41392b8b12c64a72635960bf2d9b01a4d7c95",
+          "bytes": 2137942,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005928.png",
+          "frame_id": 5928,
+          "sha256": "0b45ef72f6845e755264fbc8b5fa39cf60912c0dacd59945ddec998f801a81cf",
+          "bytes": 2182918,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/005965.png",
+          "frame_id": 5965,
+          "sha256": "b4bb9c21ac47f1ae2032f014525b74598b579c588ea859fbb1219f4df8b4661f",
+          "bytes": 2164088,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006002.png",
+          "frame_id": 6002,
+          "sha256": "a4af429c7752a31b0fd5aef47da767272035b0682ea289b37808f65856df6367",
+          "bytes": 2148769,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006039.png",
+          "frame_id": 6039,
+          "sha256": "8e68dd35b22cf2ff81ce5224e21adcb189c7565b9909c45d70b47bec05fa4bbd",
+          "bytes": 2116166,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006076.png",
+          "frame_id": 6076,
+          "sha256": "b332cbebc1225208c53648ec71ada9851fb29203ac74b182adbab664449a4de0",
+          "bytes": 2081955,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006113.png",
+          "frame_id": 6113,
+          "sha256": "0910e168ba2cd7f027b038e3ba59fa94521d321a9e8307a2d752b5203323ae4d",
+          "bytes": 2161021,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006150.png",
+          "frame_id": 6150,
+          "sha256": "af8692dd65c3b87a8555e42358bee06ddbfb3ed0801723bac834c4974f434b91",
+          "bytes": 2113678,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006187.png",
+          "frame_id": 6187,
+          "sha256": "cde2f35f74fd1aae51a07bec11df51f0a5bf48b2eccc6f4ad3ac8b7982670b85",
+          "bytes": 2069437,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006224.png",
+          "frame_id": 6224,
+          "sha256": "98c746792b5f845c31a741d495773b1519746426a1f500837654dad7702487a6",
+          "bytes": 2075611,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006261.png",
+          "frame_id": 6261,
+          "sha256": "bded64031a1e2fd733e6a300e187a03a6cfdd53e37bbd458c82b003ce2459587",
+          "bytes": 2131232,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006298.png",
+          "frame_id": 6298,
+          "sha256": "1f25229dbed5594504888d1c5a0c32effa8549ff30c2d791644a332e06287b30",
+          "bytes": 2419569,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006335.png",
+          "frame_id": 6335,
+          "sha256": "24a318dfce57718a3e9dd11cdc3be0750a191cd745b0d566af6702f642f1a005",
+          "bytes": 2340611,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006372.png",
+          "frame_id": 6372,
+          "sha256": "be8a12353eedeaf4639d6106c5adf31b6a6f5e3eac6e01a9c2cebc42a20b319a",
+          "bytes": 2158656,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006409.png",
+          "frame_id": 6409,
+          "sha256": "6de0df09127a0070d82961475778bf10e2477f42ba1d67752d2e7fd2917a50ce",
+          "bytes": 2166679,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006446.png",
+          "frame_id": 6446,
+          "sha256": "68270a3d171365079109b5e6e8d8dfe6b229f9515b15649ca96b8cea87b9dc22",
+          "bytes": 2124118,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006483.png",
+          "frame_id": 6483,
+          "sha256": "9e9170519604442a2c8b5359f0a2002fe79ca91b4aa67fd5c281e68106e1edb6",
+          "bytes": 2149056,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006520.png",
+          "frame_id": 6520,
+          "sha256": "ea250783cfa14c8f790ac73638be2f8112ce302b5deb4537707d982921f9fa89",
+          "bytes": 2231346,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006557.png",
+          "frame_id": 6557,
+          "sha256": "7605b6c2629d74f5ef61db15efd2fff1a0230dc8088f9ddcefd65661b60434e2",
+          "bytes": 2210773,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006594.png",
+          "frame_id": 6594,
+          "sha256": "bb7cc215f118f749d278de8f1dca99e5e607cf9b5c8811c52c3c2c29d4ac1c49",
+          "bytes": 2110071,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006631.png",
+          "frame_id": 6631,
+          "sha256": "a80390dff859a28f16e809122afb1ad76c6a8fc859b8adb57284691db0e9bedb",
+          "bytes": 2134903,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006668.png",
+          "frame_id": 6668,
+          "sha256": "77eb3fccb9f9d39a466e32eb8ddb8f843461065975f81ae4abea173b44f0f241",
+          "bytes": 2156507,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006705.png",
+          "frame_id": 6705,
+          "sha256": "13297b1e2e8f64ec7b5d76fa584bf15e12c44eb9084554575194e5422bd8136d",
+          "bytes": 2263063,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006742.png",
+          "frame_id": 6742,
+          "sha256": "794bf77c8ee014d7085c1e313fddfd2f9b68018b8f10575278b37fc8be8fecac",
+          "bytes": 2270209,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006779.png",
+          "frame_id": 6779,
+          "sha256": "eb0d1392ff45c1c21fcd8f2f0c5b1eece652c40bf03dbe3a31d02174b00ed7e5",
+          "bytes": 2238300,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006816.png",
+          "frame_id": 6816,
+          "sha256": "ed57e959a3374ae6668e14daf3295d295497db7e81a7f5f3dfe56efe618c165b",
+          "bytes": 2163302,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006853.png",
+          "frame_id": 6853,
+          "sha256": "3da8eb3bdd14d665e41ee63b922128209206ea458e5a9b97042e754e6c9c2ad2",
+          "bytes": 2232612,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006890.png",
+          "frame_id": 6890,
+          "sha256": "97e55e054a4cc4d6e32cab4401b91a1f071438865fba3ed5f615dcd34857dd03",
+          "bytes": 2245444,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006927.png",
+          "frame_id": 6927,
+          "sha256": "8d5ee52fdbb09f4631126175581ec103088de4cd1de90c550f8c54e0fd7d8338",
+          "bytes": 2278828,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/006964.png",
+          "frame_id": 6964,
+          "sha256": "de92b3263ee88ec462c5816f85508ac875bdae22c2423acb866ea24ee180c431",
+          "bytes": 2445210,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007001.png",
+          "frame_id": 7001,
+          "sha256": "f92f367e1b3b639c5acf30f3d849e6b118b7c9d32d0b0fa6eeac7a69f48b6ba4",
+          "bytes": 2431380,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007038.png",
+          "frame_id": 7038,
+          "sha256": "fb88bbc4dfca1f1df6f531d8448b10f23d83531584bc8d0c63b24ded721a5f82",
+          "bytes": 2258113,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007075.png",
+          "frame_id": 7075,
+          "sha256": "8e0533216f952c53d1b2e46c8f38b6e51fb5dece8ea4756c714c96759c19babf",
+          "bytes": 2413776,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007112.png",
+          "frame_id": 7112,
+          "sha256": "2e66526f720303fcd90b0e5ac74bd0a4398e903c990552968d71a3c997673d03",
+          "bytes": 2308246,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007149.png",
+          "frame_id": 7149,
+          "sha256": "6ee8505d35f63b6b483210987175d073ef0a758a83ccc29fe018c52827f2bee4",
+          "bytes": 2290671,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007186.png",
+          "frame_id": 7186,
+          "sha256": "34ef4497f3916ec63a0b2ee65a9a560d9c7ffa37f060bc65f53c91a65529acf9",
+          "bytes": 2344385,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007223.png",
+          "frame_id": 7223,
+          "sha256": "c2dab1af980f68824a004ef3b998a3521c9b39ac6397719a226added3cd1e110",
+          "bytes": 2353577,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007260.png",
+          "frame_id": 7260,
+          "sha256": "63369f2a1e5d1f529240dfafa9c505e811c8f14b8c65dd08ed28e63f333b9bb0",
+          "bytes": 2332068,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007297.png",
+          "frame_id": 7297,
+          "sha256": "e94a578052fd7ecd3a8edbaf2f349929612bb04e939bfb28f836b0c8943ba5c5",
+          "bytes": 2327361,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007334.png",
+          "frame_id": 7334,
+          "sha256": "608216c3e0b11bb455945a15928a5c3d5c8a0aac7bc7f34a4b8f3715d43282bf",
+          "bytes": 2386127,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007371.png",
+          "frame_id": 7371,
+          "sha256": "3c180f402c4e393314f3c6fec0958c371f299e42b38aadf04b8b8847b5443bca",
+          "bytes": 2402892,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007408.png",
+          "frame_id": 7408,
+          "sha256": "e9a925c73358d5c42d18f6f40f852241919ad4cbb80cacaeb932fe2a124a3fdd",
+          "bytes": 2410538,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007445.png",
+          "frame_id": 7445,
+          "sha256": "5a4afe6ceef0d667d9780b4cf9ea397242bc3101712f3582bb6b05b0f1ed31b4",
+          "bytes": 2410913,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007482.png",
+          "frame_id": 7482,
+          "sha256": "b00565378c183b374ca0478f480b76c8b5d71d0f054943776c049955ac030745",
+          "bytes": 2313125,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007519.png",
+          "frame_id": 7519,
+          "sha256": "e58df2fcbf3863f4e7980b684dbf0d5a74335eb14017a4b91c5e543725313376",
+          "bytes": 2205982,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007556.png",
+          "frame_id": 7556,
+          "sha256": "561f96def5bddcdf1586f44afa07d22ded3525b542c0286ca2c77261d41e8952",
+          "bytes": 2156485,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007593.png",
+          "frame_id": 7593,
+          "sha256": "b9323348f1070f739bd0d21d302cfdf4910bc5211ffa75f8e49d5776a173802d",
+          "bytes": 2161654,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007630.png",
+          "frame_id": 7630,
+          "sha256": "c4de4b6d32267e6121573c4e894c0d34f1506a43c9f1993bc08568c8886ab9e7",
+          "bytes": 2162062,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007667.png",
+          "frame_id": 7667,
+          "sha256": "a4f736e6032946699028133517cdc3fffe15d8e83890c0d4bf59306738a3ee3d",
+          "bytes": 2154010,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007704.png",
+          "frame_id": 7704,
+          "sha256": "4b8478af778c9246411d813b6533be856c31dae9d7a84f51ea7aab49218b1b42",
+          "bytes": 2000085,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007741.png",
+          "frame_id": 7741,
+          "sha256": "5db7808c6f9b863ff40396463eef8113c833d34f9aaa76788db5ad4709763136",
+          "bytes": 2022574,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007778.png",
+          "frame_id": 7778,
+          "sha256": "5828764320da3fe7753a127c7913d3266fa5df568e32299b901c5353f31a2a4c",
+          "bytes": 1972882,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007815.png",
+          "frame_id": 7815,
+          "sha256": "340adf804eb642dd37e0bea4776f29ed5b786b3844bfe0ed6feeb383399da2a1",
+          "bytes": 1911885,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007852.png",
+          "frame_id": 7852,
+          "sha256": "588c623d7a27e3e272dc89038eb1b3f5f78bf5d348e8d44383f4c88d63a940fd",
+          "bytes": 1835963,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007889.png",
+          "frame_id": 7889,
+          "sha256": "cd9ed7f1b5f4803523aa28606ff3dbf62b555c19e11106bbc04adf38d36eff5b",
+          "bytes": 1936291,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007926.png",
+          "frame_id": 7926,
+          "sha256": "590bc622e758c5889306cb8e7cd376bc68f113b8672aa071ee5b9eb9c872bd4a",
+          "bytes": 2135171,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/007963.png",
+          "frame_id": 7963,
+          "sha256": "ad38aa49e79d975f7097cfd4a361b34e77866a6270e4962d8aa413643db39d27",
+          "bytes": 2147422,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008000.png",
+          "frame_id": 8000,
+          "sha256": "8d07242bcd21f61d6dbfd126dae9be88adac5bb5783b20f83c5c3bd4aaad8ba1",
+          "bytes": 2126414,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008037.png",
+          "frame_id": 8037,
+          "sha256": "6baee03f197763ac13752210fe42ae64ca76db388b19122e0aa250ac087ed6b4",
+          "bytes": 1993587,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008074.png",
+          "frame_id": 8074,
+          "sha256": "0b35ceeb41dd551704eae192277994cebe1470870ab68c5f5fa4542c4caa6054",
+          "bytes": 1976514,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008111.png",
+          "frame_id": 8111,
+          "sha256": "98430805502ce7b128c5b436821f183d9eccc7caebb8ae5eb3f9e6d6971185fd",
+          "bytes": 2155011,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008148.png",
+          "frame_id": 8148,
+          "sha256": "a46516952ad0436c855a02c426d1e21ae2d87fde770015ead72a13319adf1ebc",
+          "bytes": 2181136,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008185.png",
+          "frame_id": 8185,
+          "sha256": "fa4683c0903e7689c929382078eacaa5f1cedfeefc990d89a969bb5a940f847e",
+          "bytes": 2242763,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008222.png",
+          "frame_id": 8222,
+          "sha256": "74a3d36b965daea31f7e642cf42c80cd14436e79dfcb00d8d7ad92392d78d322",
+          "bytes": 2220867,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008259.png",
+          "frame_id": 8259,
+          "sha256": "7c6069d1d4927ff9d4f42b26250b7ab3e0290a7f7aab921614bb010861744c56",
+          "bytes": 2134722,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008296.png",
+          "frame_id": 8296,
+          "sha256": "f6d9c48a8dd06ffeb48d0de138644af33f1ffd9ff1a018dc101898cdbb030ae7",
+          "bytes": 2258216,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008333.png",
+          "frame_id": 8333,
+          "sha256": "a5bba3328c7cc0b6584e2cbcee496536b186efb8bb121f7795c40cefb9746528",
+          "bytes": 2300601,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008370.png",
+          "frame_id": 8370,
+          "sha256": "ffaa3afdd68427abdce6831f70af697c24e14c65ae7c26cbd526584d843bd966",
+          "bytes": 2338780,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008407.png",
+          "frame_id": 8407,
+          "sha256": "9bd32526a1767edf4a5ea6f2ea203240251a27a16a4e01bdf017e013a112509a",
+          "bytes": 2304312,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008444.png",
+          "frame_id": 8444,
+          "sha256": "84c609405bcf86d3a3f0615f1296cbff567fd98bc6fd767dcfe1ed4fe7afb67a",
+          "bytes": 2424306,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008481.png",
+          "frame_id": 8481,
+          "sha256": "6e49a66df4ceb7e3ea7ab260ff44387b86cf9c89405c98ee786a6e5818e59ac9",
+          "bytes": 2357430,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008518.png",
+          "frame_id": 8518,
+          "sha256": "22de78fcfefc881dd75e35a6007bef99869a4cc071f9e824746ef434197a20d0",
+          "bytes": 2330545,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008555.png",
+          "frame_id": 8555,
+          "sha256": "a9134d715b8eb05acb4f70486ff0f56a6913f5909eab090569f4b3d8d617059b",
+          "bytes": 2519699,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008592.png",
+          "frame_id": 8592,
+          "sha256": "f6452e43f0c1b6601eedb8b171277bebb7bf38372470fa9a426d085ec02782d8",
+          "bytes": 2410459,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008629.png",
+          "frame_id": 8629,
+          "sha256": "3378ebae24b3f5a9af78720e3682269d5cb7f1b2b95aad57c6804cb8901ce9dc",
+          "bytes": 2491795,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008666.png",
+          "frame_id": 8666,
+          "sha256": "dbf751f4362f769d6ff76a5cb940919ffab37ee4d887ceb48aed8dc8864a920e",
+          "bytes": 2446039,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008703.png",
+          "frame_id": 8703,
+          "sha256": "20c905e1ca07ad545360942e3fe2bec44add89859afc39fc90a8e3e1d47a8de5",
+          "bytes": 2420793,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008740.png",
+          "frame_id": 8740,
+          "sha256": "3065607770fc0372f8d5546a70fdcd16a59d8ddca60ad51633eecc80a41979f7",
+          "bytes": 2381659,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008777.png",
+          "frame_id": 8777,
+          "sha256": "b9793448279dd788b5ab174d213bdbb0ec01baa98d357c78241041957c43e16b",
+          "bytes": 2186681,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008814.png",
+          "frame_id": 8814,
+          "sha256": "6b22a26a17f92eb09bd109bf63da30f67627ed8191346e802df4ee1c4ff6bb8d",
+          "bytes": 1953378,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008851.png",
+          "frame_id": 8851,
+          "sha256": "3ed39889c808b349903806a676502c997138a6ecd61af7e12b2bd6e9468c70fc",
+          "bytes": 2022862,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008888.png",
+          "frame_id": 8888,
+          "sha256": "fd7bc9ea6ec7dcdb71f3ce9629829188589a2a2acb377ae1b6cd64916431da21",
+          "bytes": 2069848,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008925.png",
+          "frame_id": 8925,
+          "sha256": "bad069051f1123e5bbf2b1b049400196ff3b3a53db484581b09d926d75a51d68",
+          "bytes": 2068505,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008962.png",
+          "frame_id": 8962,
+          "sha256": "5902613a85456573214b4e9f5a9a780bfb1752c44740a86d6abd8b04e8a5b9bc",
+          "bytes": 1944929,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/008999.png",
+          "frame_id": 8999,
+          "sha256": "7800a466ffbfdec129db14de5fd9ea620eb773bc5d879506614834f6f999072c",
+          "bytes": 2053181,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009036.png",
+          "frame_id": 9036,
+          "sha256": "2c1293da3f11e7ff494c420ece47c3fd9d05e8395e09608825ae4e5134b788f2",
+          "bytes": 1963698,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009073.png",
+          "frame_id": 9073,
+          "sha256": "f18a80909943acd913c7bca30b778d40c7efdfe6b79f30fcc4e16c5128ae414d",
+          "bytes": 2074577,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009110.png",
+          "frame_id": 9110,
+          "sha256": "02d6feb9a8d95f2c849438481a354d50c0806e05c600eafd94963336502afffa",
+          "bytes": 2021797,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009147.png",
+          "frame_id": 9147,
+          "sha256": "fef9a1c1cb9afcc3b29508874b7c9c2357be7a0d151a151105cdd98b99754d1a",
+          "bytes": 1788604,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009184.png",
+          "frame_id": 9184,
+          "sha256": "be2eaffe4420f8f92b2327f97fc4704c39a37249bc1533fdf823513ac5ef1e4e",
+          "bytes": 1733895,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009221.png",
+          "frame_id": 9221,
+          "sha256": "31131cb7eb54ff6b56897e56905973f3bc0aabe5416ebf8149006bf41fd0888c",
+          "bytes": 2019930,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009258.png",
+          "frame_id": 9258,
+          "sha256": "ac267839063a1be160c9fbdccbf42a83baf70b7dd9e8d0ad44d32f611aaa058b",
+          "bytes": 2036531,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009295.png",
+          "frame_id": 9295,
+          "sha256": "39384169e3c11e63c82acbff47b7ea6916800da39cb1970b4e6af4b25bd745a2",
+          "bytes": 1903580,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009332.png",
+          "frame_id": 9332,
+          "sha256": "89e81bf1af2301b17448476a463132c50952fdee8adc5b92e55a8276aca3e716",
+          "bytes": 2041473,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009369.png",
+          "frame_id": 9369,
+          "sha256": "e549ed4cc9ca535d3075a30c59d85dd66c845c91b1b69906ff0925acf718ee21",
+          "bytes": 1960838,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009406.png",
+          "frame_id": 9406,
+          "sha256": "fe01dbec43502257052b2c392de1deb00e1ee747701f1482bb8333fdd74d72b7",
+          "bytes": 1991711,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009443.png",
+          "frame_id": 9443,
+          "sha256": "c5760ed0d1d660f35739af87b4d32aa05b4b1804304bba5d8e1292579cd03c37",
+          "bytes": 1969756,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009480.png",
+          "frame_id": 9480,
+          "sha256": "d593dc13332acf24bcd0a7a60d89325d2d6c21cc6359b2c307edf1e361394fba",
+          "bytes": 1967695,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009517.png",
+          "frame_id": 9517,
+          "sha256": "bf8a32e62d8d169bed1eafe3b968fa92829ad99d6c15b73d361cf23ee00315bb",
+          "bytes": 1981172,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009554.png",
+          "frame_id": 9554,
+          "sha256": "bfef761d43d098075f4fb8a419855794753f696c1e837d09248ee39d59007e13",
+          "bytes": 1900440,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009591.png",
+          "frame_id": 9591,
+          "sha256": "eb512de4a6c05928a6e6bbbdd9c51211dcc0e8795b4e379d9b3b540ccec9b486",
+          "bytes": 1961105,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009628.png",
+          "frame_id": 9628,
+          "sha256": "f9ea559d280d32e874d97d7555a6c560298204f2b02cd7d9ca894fafdf4fa66f",
+          "bytes": 1583676,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009665.png",
+          "frame_id": 9665,
+          "sha256": "890f882c9ad1c9df885316967cc2295953e70c5fd8c7f2b764e82b0b1817365f",
+          "bytes": 1747121,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009702.png",
+          "frame_id": 9702,
+          "sha256": "1a8a91f876153af2860bfad28f50c50940905914402bb51ea1b381d4ea5cb0f4",
+          "bytes": 1835482,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009739.png",
+          "frame_id": 9739,
+          "sha256": "5c1dd5e39dcbaa340f58f8862a3912380d9e8142c28e39655b796d5f7153b7e3",
+          "bytes": 1811086,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009776.png",
+          "frame_id": 9776,
+          "sha256": "c1dfc85c16b07a2c5c436d125de35ae0abcaba120b77e76dca951b50b2411911",
+          "bytes": 1788573,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009813.png",
+          "frame_id": 9813,
+          "sha256": "cc0705fc366fa40cbeecb4e1d3cb19eca2d9035db45e7437d1c2ff6df604d1a4",
+          "bytes": 1806790,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009850.png",
+          "frame_id": 9850,
+          "sha256": "531ca7dfd68b855f195c19a538bcfeaeaeb2ac875823eb3054e3857e8048bf8c",
+          "bytes": 1987477,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009887.png",
+          "frame_id": 9887,
+          "sha256": "db7311f7edf4ea80d72175aa04c27a29ef7af7b67f3345c6d4404ec5386a39af",
+          "bytes": 2039924,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009924.png",
+          "frame_id": 9924,
+          "sha256": "0332e5ad80bacf7f93248b828c0af639723f62569b32d2e18c328670a0159c04",
+          "bytes": 2131944,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009961.png",
+          "frame_id": 9961,
+          "sha256": "a81b0a0ce218de4d8da89ec8d9202c989902faac2e39e64f7c17f0638ae44640",
+          "bytes": 2137074,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/009998.png",
+          "frame_id": 9998,
+          "sha256": "e4ef472e092ef0907fdc7cdf661491af971d3e75fb2be7e2cecdbdeced26bfe9",
+          "bytes": 2086489,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010035.png",
+          "frame_id": 10035,
+          "sha256": "8bea1e8fca0a6b53815be5822a141a53fe583b410459fa6729d8b418f524d196",
+          "bytes": 2092225,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010072.png",
+          "frame_id": 10072,
+          "sha256": "04df1f885230b5e53a36991a48f166d245b38f5537c7d44544a9bd4b2b70cc65",
+          "bytes": 1959390,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010109.png",
+          "frame_id": 10109,
+          "sha256": "81b9cf35fda8c3beb1f258224587a48617976e7727b73436934385e8b91e070f",
+          "bytes": 2146312,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010146.png",
+          "frame_id": 10146,
+          "sha256": "5a40a7c06727039da1555f8aaa0ebfa24f74e3b80c3804ea8c7f98c5f6d56f2a",
+          "bytes": 2128703,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010183.png",
+          "frame_id": 10183,
+          "sha256": "c75f7c3024b9d654a1361212d129c719bdf6970228dbec239693f7983c4f400c",
+          "bytes": 2208761,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010220.png",
+          "frame_id": 10220,
+          "sha256": "57be253d15875ca288fd0db54af5eaa6c690f089fef4efe139b95c350cc78f45",
+          "bytes": 2297057,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010257.png",
+          "frame_id": 10257,
+          "sha256": "a49ac6b9f5a4f215921ceaf602602e79e3e7049541022829726b6fd0b0853741",
+          "bytes": 2367345,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010294.png",
+          "frame_id": 10294,
+          "sha256": "2f34c3dd7dac5aa65f071827f7cba17f654ee7533fabb0bb73492979bf20c6bf",
+          "bytes": 2353288,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010331.png",
+          "frame_id": 10331,
+          "sha256": "4d5e95fd29fa8acd65d9ce65a8652bc03dbdfbbf2d3f785ce02238e050f7ee99",
+          "bytes": 2363939,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010368.png",
+          "frame_id": 10368,
+          "sha256": "3bb076bce7fe779476063fb67d4f2986876f9bccb625baa7bf6a9abf69ec1ebf",
+          "bytes": 2321796,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010405.png",
+          "frame_id": 10405,
+          "sha256": "412d5f0b0a634f56b525457f60e694e23b70424abdf659e14c9ae519865d09dd",
+          "bytes": 2256847,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010442.png",
+          "frame_id": 10442,
+          "sha256": "aea0d03c9af0e216b38f7a49dd613e78d73c0afa28dad4c969e2eae3d071c8a3",
+          "bytes": 2070166,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010479.png",
+          "frame_id": 10479,
+          "sha256": "fe86e5fd2ea354412d5a1da150f80e3e0b9097c76b56bb8d4a5d71a231d53060",
+          "bytes": 2131214,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010516.png",
+          "frame_id": 10516,
+          "sha256": "3af28ee0270248261cc1c6565f1f910b9e83dd7faebd9a5445e9340547dcb33e",
+          "bytes": 1937169,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010553.png",
+          "frame_id": 10553,
+          "sha256": "54006b11d0d0bd263e20d92a61c314ad2e57f385f237df9178f2153510619de5",
+          "bytes": 1878642,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010590.png",
+          "frame_id": 10590,
+          "sha256": "92c19c876306f817cb75aa59539568e782c5407df45d37189766a14697ce44ac",
+          "bytes": 1655336,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010627.png",
+          "frame_id": 10627,
+          "sha256": "3fa7fa7f3a76cd1a45f46193c08278a62a46fbaa66877149da19908f236579c1",
+          "bytes": 1634304,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010664.png",
+          "frame_id": 10664,
+          "sha256": "66f10885899da4b43ec6484512b2a3f8cceeddb283ab5ba5af9b2548c6c079d0",
+          "bytes": 1641154,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010701.png",
+          "frame_id": 10701,
+          "sha256": "3e35f859b93cafad71feb04bb2cdc39f983b88dfaeb2771daf19e2d459391d02",
+          "bytes": 1714247,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010738.png",
+          "frame_id": 10738,
+          "sha256": "2cfb6793366d2ef47f2211561a8e7c034d749f67ceb640d0598be8f78666101f",
+          "bytes": 1674984,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010775.png",
+          "frame_id": 10775,
+          "sha256": "10a3187f88dd3bb0de3f74bf9641cc97797c689e6ce3d335207a5bc400f1dd80",
+          "bytes": 1785011,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010812.png",
+          "frame_id": 10812,
+          "sha256": "bf3ffea3d0baed2f30cfdeff817d01ca1deaedbc704fb2346a56ff5258b10170",
+          "bytes": 1773075,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010849.png",
+          "frame_id": 10849,
+          "sha256": "6f874fcd8be84aaa7a9665d95689b8d6771ff3876601490f52bb8655c4ad90d9",
+          "bytes": 1829237,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010886.png",
+          "frame_id": 10886,
+          "sha256": "783cc46b70de0789ca8b6462ebc6d44b6354aa4f0b0c97c758304322581a3659",
+          "bytes": 1829461,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010923.png",
+          "frame_id": 10923,
+          "sha256": "2d90fafb786a10de866cee5e3c1a3a533078876e91e68f67ba3dc7c13237d6e4",
+          "bytes": 1871688,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010960.png",
+          "frame_id": 10960,
+          "sha256": "af1097761face1a7aacb54e1cfdff126e305f406adaf7e0a8f21c28d47d2c48f",
+          "bytes": 1922721,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/010997.png",
+          "frame_id": 10997,
+          "sha256": "18b962c501b440a958256b5cf4123d0b0e7d50ec3e0a1201e9332f890ce61be2",
+          "bytes": 1924540,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011034.png",
+          "frame_id": 11034,
+          "sha256": "8e9e0fdf8d65f6df4dfe18019e836a0b67b2646fa62b7139e3cfb5e18b7346ec",
+          "bytes": 1917534,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011071.png",
+          "frame_id": 11071,
+          "sha256": "59bff831385becec19e9cc283b67c93f27f6638e4069e8497eb7be33932a7103",
+          "bytes": 1906034,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011108.png",
+          "frame_id": 11108,
+          "sha256": "a8feb244136ae64e2a8cc3ff63889ccff28fa7c746a89b9e7c54db4cc9c60d2a",
+          "bytes": 2002265,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011145.png",
+          "frame_id": 11145,
+          "sha256": "888d1879435422082a6ca44962bfe442b8d8e0d8d28bb441997b71e3dcb63dd7",
+          "bytes": 2103242,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011182.png",
+          "frame_id": 11182,
+          "sha256": "0a716a613a9cfa2e98c1516b88c9edf074534120d71c112e0baaf92c630f9349",
+          "bytes": 2093006,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011219.png",
+          "frame_id": 11219,
+          "sha256": "07dc5a9b4afa4e47358072f75193eb04f00a82f04843a3873c9af1dbe29d9358",
+          "bytes": 2142407,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011256.png",
+          "frame_id": 11256,
+          "sha256": "ebd6c68216161f9fb851a159e01dcf34da005a20b6bd59e5c5b57ec06b523a0b",
+          "bytes": 2242999,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011293.png",
+          "frame_id": 11293,
+          "sha256": "ef46304ed084797d71d85d4984c7278a8d0baa6a362eda291011aed030cf08d6",
+          "bytes": 2251755,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011330.png",
+          "frame_id": 11330,
+          "sha256": "afd7a653cb5db5565d48141247f2f66e6484255e6212a72327953aeeaf6e8c48",
+          "bytes": 2024408,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011367.png",
+          "frame_id": 11367,
+          "sha256": "f78381726cc09674418b355685690c1159232651ac87f8de902b374565937993",
+          "bytes": 1601692,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011404.png",
+          "frame_id": 11404,
+          "sha256": "eb3f700f55f25d7891115d0f38808bf59571afcf654a435dd2fdfdb7670f7023",
+          "bytes": 1384651,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011441.png",
+          "frame_id": 11441,
+          "sha256": "f20a6b3d44b3d7c1c78520d07220be5f7f631f032841108f050f13fbf5cbe5b7",
+          "bytes": 1193974,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011478.png",
+          "frame_id": 11478,
+          "sha256": "11703e17a607c0a0d4b9486fab54faf56fcca520c9e021fed5c1bf9d2a379dfe",
+          "bytes": 1138773,
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "file": "oxford_keble_college_05/011515.png",
+          "frame_id": 11515,
+          "sha256": "214463693c136d3a7e020c47d9bf5f468cea07afd49664ea9964149aa5810298",
+          "bytes": 1522984,
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "source_url": "https://dynamic.robots.ox.ac.uk/datasets/oxford-spires/",
+      "archive": "oxford_keble_college_05.tar",
+      "license": "CC-BY-NC-SA-4.0"
     }
   ],
   "archives": {
@@ -13620,6 +16200,10 @@
     },
     "apartment.tar": {
       "sha256": "34d244a91b89d6117ee2b16af9a9e1dd376f163da6d83163c6efbf9475b15950"
+    },
+    "oxford_keble_college_05.tar": {
+      "sha256": "0cd0414c9433b383ab9dd362c155bbe11fe59fc179fee6d532ae224ae5f96061",
+      "bytes": 606965760
     }
   }
 }

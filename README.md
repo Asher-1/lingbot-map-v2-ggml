@@ -264,34 +264,45 @@ Online streaming reconstructions produced by `demo.py`:
     </td>
   </tr>
   <tr>
-    <td align="center" colspan="2">
-      <img src="assets/examples/kitti08.webp" width="88%" alt="KITTI 08 3D reconstruction"><br>
+    <td align="center" width="50%">
+      <img src="assets/examples/kitti08.webp" width="100%" alt="KITTI 08 3D reconstruction"><br>
       <sub><b>KITTI 08</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/examples/oxford_keble_college_05.webp" width="100%" alt="Oxford Keble College 05 3D reconstruction"><br>
+      <sub><b>Oxford Keble College 05</b></sub>
     </td>
   </tr>
 </table>
 
 ### Your image sequences
 
-Four hosted example sequences are documented in [`example/`](example/README.md):
+The four original example sequences are documented in [`example/`](example/README.md):
 `courthouse`, `university`, `bund`, and `apartment` (**1,570 images, 0.918 GiB**).
 Download the original images from the [Hugging Face example dataset](https://huggingface.co/datasets/robbyant/lingbot-map-v2-examples). [View all-time dataset downloads](https://huggingface.co/api/datasets/robbyant/lingbot-map-v2-examples?expand=downloadsAllTime).
 
 ```bash
 pip install -U huggingface_hub
 hf download robbyant/lingbot-map-v2-examples --repo-type dataset \
-    courthouse.tar university.tar bund.tar apartment.tar \
-    manifest.json --local-dir example
+    courthouse.tar university.tar bund.tar apartment.tar --local-dir example
 (cd example && for scene in courthouse university bund apartment; do tar -xf "$scene.tar" || exit 1; done)
 ```
 
-[KITTI 08](example/README.md#kitti-08) is a fifth example. Download the official KITTI color odometry ZIP, then extract its 321 preselected keyframes and run the demo:
+[KITTI 08](example/README.md#kitti-08) and [Oxford Keble College 05](example/README.md#oxford-keble-college-05) are two additional long-trajectory examples built from official datasets. For KITTI, extract the fixed frames from the official ZIP. For Oxford, download the ready-to-use keyframes:
 
 ```bash
+# KITTI 08 (321 preselected keyframes)
 python example/prepare_kitti08.py /path/to/data_odometry_color.zip
 python demo.py --checkpoint checkpoints/base-streaming/model_weights.pt \
     --config checkpoints/base-streaming/config.json --images example/kitti08 \
     --width 512 --height 288 --keyframe-interval 1 --depth-stride 1
+
+# Oxford Keble College 05 (320 preselected keyframes from the 11,544-frame sequence)
+hf download robbyant/lingbot-map-v2-examples --repo-type dataset oxford_keble_college_05.tar --local-dir example
+tar -xf example/oxford_keble_college_05.tar -C example
+python demo.py --checkpoint checkpoints/base-streaming/model_weights.pt \
+    --config checkpoints/base-streaming/config.json --images example/oxford_keble_college_05 \
+    --width 512 --height 384 --keyframe-interval 1 --depth-stride 1 --mask-sky
 ```
 
 The interval of 1 retains every supplied keyframe. See the example README for the ordered manifest, image checksums and attribution.

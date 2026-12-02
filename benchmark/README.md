@@ -83,6 +83,16 @@ python run.py      --config configs/kitti.yaml
 python evaluate.py --config configs/kitti.yaml
 ```
 
+For long-trajectory datasets (`kitti.yaml`, `vbr.yaml`, `oxford.yaml`), pass `--plot-trajectory` to `run.py` or `evaluate.py`, or run `visualize.py` directly on completed predictions to render paper-style Sim(3)-aligned 2D top-down trajectory plots (`<workspace>/<dataset>/trajectories/<scene>.png` and `overview.png`; requires `matplotlib`):
+
+```bash
+# Plot right after inference (or pass --plot-trajectory to evaluate.py):
+python run.py       --config configs/kitti.yaml --plot-trajectory
+
+# Or render from completed predictions at any time (supports --format png|pdf|svg, --scene):
+python visualize.py --config configs/kitti.yaml
+```
+
 Replace `kitti.yaml` with another base config; the commands stay the same.
 Preparation writes the normalized plan automatically. Users do not need to write
 per-frame JSON manifests. The stored plan contains ordered source IDs, associated

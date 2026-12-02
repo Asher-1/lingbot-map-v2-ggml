@@ -1,8 +1,9 @@
 # Example sequences
 
-Five ordered image sequences for Online streaming reconstruction. The four hosted
-archives contain the full example inputs. KITTI 08 uses a fixed selection of
-321 original color frames from the odometry benchmark.
+Six ordered image sequences for Online streaming reconstruction. The four original scene
+archives contain the full example inputs. KITTI 08 and Oxford Keble College 05
+use fixed Uniform320 keyframe selections from their official long-trajectory
+benchmarks.
 
 | Sequence | Input frames | Persistent frames with the documented settings |
 | --- | ---: | ---: |
@@ -11,14 +12,15 @@ archives contain the full example inputs. KITTI 08 uses a fixed selection of
 | `bund` (The Bund / 外滩) | 480 | 320 |
 | `apartment` (Apartment / 公寓) | 480 | 320 |
 | `kitti08` (KITTI Odometry 08) | 321 | 321 |
+| `oxford_keble_college_05` (Oxford Keble College 05) | 320 | 320 |
 
-## Download the four hosted scenes
+## Download the four original scenes
 
 The **1,570 images** total **985,781,941 bytes (approximately 0.918 GiB)**.
 They are distributed independently in the
 [Hugging Face example dataset](https://huggingface.co/datasets/robbyant/lingbot-map-v2-examples).
-Image files are not included in the GitHub code repository. The dataset contains
-four uncompressed TAR archives, one per scene. Extracting an archive restores
+Image files are not included in the GitHub code repository. These four scenes are packaged
+as separate uncompressed TAR archives. Extracting an archive restores
 the original images under `example/<scene>/` in manifest order.
 
 Run from the code repository root:
@@ -26,8 +28,7 @@ Run from the code repository root:
 ```bash
 pip install -U huggingface_hub
 hf download robbyant/lingbot-map-v2-examples --repo-type dataset \
-    courthouse.tar university.tar bund.tar apartment.tar \
-    manifest.json --local-dir example
+    courthouse.tar university.tar bund.tar apartment.tar --local-dir example
 (cd example && for scene in courthouse university bund apartment; do tar -xf "$scene.tar" || exit 1; done)
 ```
 
@@ -41,7 +42,9 @@ import hashlib
 import json
 from pathlib import Path
 
-for name, archive in json.loads(Path("manifest.json").read_text())["archives"].items():
+archives = json.loads(Path("manifest.json").read_text())["archives"]
+for name in ("courthouse.tar", "university.tar", "bund.tar", "apartment.tar"):
+    archive = archives[name]
     digest = hashlib.sha256()
     with open(name, "rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
@@ -93,10 +96,34 @@ The Hugging Face example dataset also supplies the helper and manifest independe
 
 ```bash
 hf download robbyant/lingbot-map-v2-examples --repo-type dataset \
-    prepare_kitti08.py manifest.json --local-dir example
+    prepare_kitti08.py manifest.json --local-dir kitti08-tools
 ```
 
 KITTI imagery is credited to Andreas Geiger, Philip Lenz, Christoph Stiller and Raquel Urtasun (*Vision meets Robotics: The KITTI Dataset*, 2013). KITTI lists [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) for its datasets. Obtain the original images through the [official download process](https://www.cvlibs.net/datasets/kitti/user_login.php) under the [KITTI terms of service](https://www.cvlibs.net/datasets/kitti/terms_of_service.php).
+
+## Oxford Keble College 05
+
+Download the 320 selected cam0 PNGs from the [example dataset](https://huggingface.co/datasets/robbyant/lingbot-map-v2-examples/blob/main/oxford_keble_college_05.tar) and run from the code repository root:
+
+```bash
+hf download robbyant/lingbot-map-v2-examples --repo-type dataset oxford_keble_college_05.tar --local-dir example
+tar -xf example/oxford_keble_college_05.tar -C example
+python demo.py --checkpoint checkpoints/base-streaming/model_weights.pt \
+    --config checkpoints/base-streaming/config.json --images example/oxford_keble_college_05 \
+    --width 512 --height 384 --keyframe-interval 1 --depth-stride 1 --mask-sky
+```
+
+The archive preserves the rectified images and original frame IDs selected from the 11,544-frame sequence. Use `--keyframe-interval 1` to predict all 320 input frames and `--depth-stride 1` to project each frame. Full-trajectory benchmark evaluation uses the complete sequence.
+
+To recreate the same example from official data, follow the [Oxford Spires preparation instructions](../benchmark/README.md#oxford-spires) and run:
+
+```bash
+python example/prepare_oxford_kc05.py /path/to/oxford_full/keble-college-05/images
+```
+
+The helper checks each PNG's byte size and SHA-256 against `manifest.json`. The archive SHA-256 is `0cd0414c9433b383ab9dd362c155bbe11fe59fc179fee6d532ae224ae5f96061`.
+
+The Oxford subset is derived from rectified cam0 images from [The Oxford Spires Dataset](https://dynamic.robots.ox.ac.uk/datasets/oxford-spires/) by Yifu Tao et al. (2024). This 320-frame selection is distributed under the original [CC BY-NC-SA 4.0 license](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 ## Sources
 

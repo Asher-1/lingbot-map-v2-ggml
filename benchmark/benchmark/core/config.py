@@ -368,6 +368,22 @@ def evaluate_stage(config, *, resume=False):
     return evaluate_run(plan_path, root / "predictions", root / "scores", resume=resume)
 
 
+def visualize_stage(config, *, scenes=None, fmt="png", dpi=300, overview=True):
+    from ..evaluation.visualize import visualize_run
+
+    plan_path, _ = prepared_plan(config)
+    root = Path(config["workspace"])
+    return visualize_run(
+        plan_path,
+        root / "predictions",
+        root / "trajectories",
+        scenes=scenes,
+        fmt=fmt,
+        dpi=dpi,
+        overview=overview,
+    )
+
+
 def configured_stage(
     path,
     stage,
@@ -377,14 +393,28 @@ def configured_stage(
     dry_run=False,
     check_only=False,
     retry_failed=False,
+    plot_trajectory=False,
+    fmt="png",
+    dpi=300,
+    overview=True,
 ):
     if retry_failed and (stage != "run" or not resume):
         raise ValueError("--retry-failed is available only for run with --resume")
+    if plot_trajectory and stage not in ("run", "evaluate"):
+        raise ValueError("--plot-trajectory is available only for run and evaluate")
     configs = read_configs(path)
     for config in configs:
         if scenes is not None:
             config["scenes"] = scenes
         protocol = get_protocol(config["protocol"], config["input_scope"])
+        if (stage == "visualize" or plot_trajectory) and protocol[
+            "kind"
+        ] != "trajectory":
+            raise ValueError(
+                f"trajectory visualization applies only to long-trajectory protocols "
+                f"(kitti_trajectory, vbr_trajectory, oxford_trajectory); "
+                f"got {protocol['name']}"
+            )
         selected = config["scenes"] or protocol["expected_scenes"]
         if len(selected) != len(set(selected)) or set(selected) - set(
             protocol["expected_scenes"]
@@ -393,6 +423,19 @@ def configured_stage(
                 "Unknown/duplicate scene; see benchmark/configs/scenes.json"
             )
         if dry_run:
+            extra = {}
+            if stage == "visualize":
+                extra.update(
+                    format=fmt,
+                    dpi=dpi,
+                    overview=overview,
+                    output=str(Path(config["workspace"]) / "trajectories"),
+                )
+            elif plot_trajectory:
+                extra.update(
+                    plot_trajectory=True,
+                    trajectories_output=str(Path(config["workspace"]) / "trajectories"),
+                )
             print(
                 json.dumps(
                     dict(
@@ -401,6 +444,7 @@ def configured_stage(
                         retry_failed=retry_failed,
                         input_wh=protocol["input_wh"],
                         selected_scenes=selected,
+                        **extra,
                         **config,
                     ),
                     indent=2,
@@ -429,7 +473,26 @@ def configured_stage(
                 prepare_stage(config, resume=resume)
             elif stage == "run":
                 run_stage(config, resume=resume, retry_failed=retry_failed)
+                if plot_trajectory:
+                    summary = visualize_stage(config, scenes=scenes)
+                    print(
+                        f"Saved trajectory plots ({summary['plotted_scenes']} scenes) "
+                        f"to {root / 'trajectories'}",
+                        flush=True,
+                    )
             elif stage == "evaluate":
                 print(evaluate_stage(config, resume=resume))
+                if plot_trajectory:
+                    summary = visualize_stage(config, scenes=scenes)
+                    print(
+                        f"Saved trajectory plots ({summary['plotted_scenes']} scenes) "
+                        f"to {root / 'trajectories'}",
+                        flush=True,
+                    )
+            elif stage == "visualize":
+                summary = visualize_stage(
+                    config, scenes=scenes, fmt=fmt, dpi=dpi, overview=overview
+                )
+                print(json.dumps(summary, indent=2))
             else:
                 raise ValueError(f"Unknown pipeline stage: {stage}")

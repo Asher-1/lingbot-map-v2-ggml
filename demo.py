@@ -152,9 +152,9 @@ def load_saved_predictions(folder):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    source = parser.add_mutually_exclusive_group(required=True)
+    source = parser.add_mutually_exclusive_group()
     source.add_argument(
-        "--checkpoint", "--model_path", help="pure causal model-only .pt"
+        "--checkpoint", "--model_path", help="local model weights (default: Hugging Face)"
     )
     source.add_argument("--predictions", help="complete output folder from infer.py")
     inputs = parser.add_mutually_exclusive_group()
@@ -239,6 +239,8 @@ def main(argv=None):
         help="optional directory to save original | mask | overlay previews",
     )
     args = parser.parse_args(argv)
+    if args.config is not None and args.checkpoint is None:
+        parser.error("--config requires --checkpoint")
     if args.depth_stride < 1:
         parser.error("--depth-stride must be positive")
     if args.num_keyframes is not None and args.num_keyframes < 1:
@@ -247,8 +249,8 @@ def main(argv=None):
         parser.error("--keyframe-interval must be positive")
     if not 1 <= args.port <= 65535:
         parser.error("port must be between 1 and 65535")
-    if args.checkpoint and not (args.images or args.image_list):
-        parser.error("--checkpoint requires --images or --image-list")
+    if not args.predictions and not (args.images or args.image_list):
+        parser.error("provide --images or --image-list for live inference")
     if args.predictions and any(
         v is not None
         for v in (
@@ -273,7 +275,7 @@ def main(argv=None):
             )
         raise
 
-    if args.checkpoint:
+    if not args.predictions:
         from lingbot_map2 import load_model
         from lingbot_map2.utils.checkpoint import CheckpointConfig, checkpoint_paths
 

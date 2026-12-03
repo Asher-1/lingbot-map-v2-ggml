@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from ..utils.checkpoint import resolve_checkpoint
+from ..utils.checkpoint import hub_checkpoint, resolve_checkpoint
 from ..utils.compilation import _cached_encoder_rope, _cached_depth_position
 from ..utils.load_fn import cover_resize, load_images
 
@@ -28,6 +28,38 @@ class GCRStream:
             raise ValueError("width and height must be positive multiples of 16")
         self._stream = None
         self._compiled = None
+
+    @staticmethod
+    def from_pretrained(
+        repo_id, *, revision=None, cache_dir=None, local_files_only=False, **kwargs
+    ):
+        """Load Hub Safetensors on CPU by default, ready for .to("cuda").eval()."""
+        weights, config = hub_checkpoint(
+            repo_id,
+            revision=revision,
+            cache_dir=cache_dir,
+            local_files_only=local_files_only,
+        )
+        kwargs.setdefault("device", "cpu")
+        kwargs.setdefault("compile", False)
+        return load_model(weights, config=config, **kwargs)
+
+    def to(self, device):
+        """Move the model before opening a stream or compiling it."""
+        target = _model_device(device)
+        if target != self.device:
+            if self._stream is not None or self._compiled is not None:
+                raise RuntimeError(
+                    "move the model before compiling it or opening a stream"
+                )
+            self._native.to(target)
+            self._native.aggregator.position_getter.position_cache.clear()
+        return self
+
+    def eval(self):
+        """Use evaluation mode for all model components."""
+        self._native.eval()
+        return self
 
     @property
     def device(self):
@@ -119,6 +151,8 @@ class GCRStream:
     ):
         from ..aggregator.stream import Stream
 
+        if self.device.type != "cuda":
+            raise RuntimeError('move the model to a BF16-capable CUDA GPU with .to("cuda")')
         if self._stream is not None:
             raise RuntimeError("close the active stream before creating another")
         stream = Stream(
@@ -154,6 +188,17 @@ class GCRStream:
             "input_wh": [self.width, self.height],
         }
 
+def _model_device(device):
+    target = torch.device(device)
+    if target.type == "cpu":
+        return torch.device("cpu")
+    if target.type != "cuda" or not torch.cuda.is_available():
+        raise RuntimeError("streaming inference requires a BF16-capable CUDA GPU")
+    with torch.cuda.device(target):
+        if not torch.cuda.is_bf16_supported():
+            raise RuntimeError("this model requires BF16 support")
+        return torch.device("cuda", torch.cuda.current_device())
+
 
 def load_model(
     checkpoint,
@@ -169,12 +214,9 @@ def load_model(
 ):
     """Load the published causal weights/config pair. No default weights exist."""
     path, spec, config_path = resolve_checkpoint(checkpoint, config)
-    target = torch.device(device)
-    if target.type != "cuda" or not torch.cuda.is_available():
-        raise RuntimeError("streaming inference requires a BF16-capable CUDA GPU")
-    with torch.cuda.device(target):
-        if not torch.cuda.is_bf16_supported():
-            raise RuntimeError("this model requires BF16 support")
+    target = _model_device(device)
+    if compile and target.type != "cuda":
+        raise ValueError("compilation requires a CUDA model")
     for value in (width, height):
         if value is not None and (type(value) is not int or value <= 0 or value % 16):
             raise ValueError("width and height must be positive multiples of 16")
@@ -183,16 +225,23 @@ def load_model(
     capacity = spec.max_frames if max_frames is None else max_frames
     if type(capacity) is not int or capacity < spec.scale_frames:
         raise ValueError("max_frames must accommodate the initialization prefix")
+    if path.suffix == ".safetensors":
+        from safetensors.torch import load_file
+
+        state = load_file(str(path), device="cpu")
+    else:
+        checkpoint_data = torch.load(
+            path, map_location="cpu", mmap=True, weights_only=True
+        )
+        if not isinstance(checkpoint_data, dict):
+            raise ValueError("expected a model state dictionary or a model-only export")
+        if checkpoint_data.get("training_mode", "causal") != "causal":
+            raise ValueError("checkpoint metadata contradicts the causal configuration")
+        state = checkpoint_data.get("model", checkpoint_data)
+        del checkpoint_data
     native = NativeModel(spec.spatial_rope, max_frames=capacity)
-    # Only model-only tensor exports are supported; never unpickle training objects.
-    checkpoint_data = torch.load(path, map_location="cpu", mmap=True, weights_only=True)
-    if not isinstance(checkpoint_data, dict):
-        raise ValueError("expected a model state dictionary or a model-only export")
-    if checkpoint_data.get("training_mode", "causal") != "causal":
-        raise ValueError("checkpoint metadata contradicts the causal configuration")
-    state = checkpoint_data.get("model", checkpoint_data)
     native.load_state_dict(state, strict=True)
-    del state, checkpoint_data
+    del state
     # Audit every head before applying an explicitly requested pose-only option.
     if not depth:
         native.depth_head = None

@@ -23,7 +23,7 @@ def write_manifest(path, metadata):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--checkpoint", required=True, help="published pure causal model-only .pt"
+        "--checkpoint", help="local model weights (default: Hugging Face)"
     )
     parser.add_argument("--config", help="matching JSON; defaults to <checkpoint>.json")
     inputs = parser.add_mutually_exclusive_group(required=True)
@@ -48,6 +48,8 @@ def main(argv=None):
         "--compile", action=argparse.BooleanOptionalAction, default=True
     )
     args = parser.parse_args(argv)
+    if args.config is not None and args.checkpoint is None:
+        parser.error("--config requires --checkpoint")
     output = Path(args.output)
     if output.exists():
         raise FileExistsError(f"choose a new output directory: {output}")

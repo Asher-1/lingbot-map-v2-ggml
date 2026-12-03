@@ -2,7 +2,7 @@
 
 """Explicit identity and training contract for the causal-only weight release."""
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import hashlib
 import json
 from pathlib import Path
@@ -85,9 +85,35 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
+HF_MODEL_ID = "robbyant/lingbot-map-v2-base-streaming"
+
+
+def hub_checkpoint(
+    repo_id=HF_MODEL_ID, *, revision=None, cache_dir=None, local_files_only=False
+):
+    """Fetch the architecture config, checksums and weights from one Hub revision."""
+    from huggingface_hub import hf_hub_download
+
+    options = dict(cache_dir=cache_dir, local_files_only=local_files_only)
+    config = Path(hf_hub_download(repo_id, "config.json", revision=revision, **options))
+    # Hub cache paths are snapshots/<commit>/<filename>, even for a moving branch.
+    commit = config.parent.name
+    hf_hub_download(repo_id, "SHA256SUMS", revision=commit, **options)
+    weights = hf_hub_download(repo_id, "model.safetensors", revision=commit, **options)
+    return Path(weights), config
+
+
 def checkpoint_paths(checkpoint, config=None):
     """Resolve aliases before looking for the checkpoint's adjacent JSON."""
-    path = Path(checkpoint).expanduser().resolve(strict=True)
+    if checkpoint is None:
+        if config is not None:
+            raise ValueError("--config requires an explicit --checkpoint")
+        return hub_checkpoint()
+    requested = Path(checkpoint).expanduser()
+    path = requested.resolve(strict=True)
+    # Retain the snapshot filename and adjacent manifest for Hub blob symlinks.
+    if requested.suffix == ".safetensors":
+        path = requested.absolute()
     config_path = (
         Path(config).expanduser() if config is not None else Path(str(path) + ".json")
     )
@@ -102,6 +128,16 @@ def checkpoint_paths(checkpoint, config=None):
 def resolve_checkpoint(checkpoint, config=None):
     path, config_path = checkpoint_paths(checkpoint, config)
     spec = CheckpointConfig.read(config_path)
+    if path.suffix == ".safetensors":
+        entries = (path.parent / "SHA256SUMS").read_text().splitlines()
+        hashes = {}
+        for line in entries:
+            if line.strip():
+                digest, name = line.split()
+                hashes[name] = digest
+        if hashes.get("model_weights.pt") != spec.sha256 or path.name not in hashes:
+            raise ValueError("Safetensors manifest does not match the checkpoint config")
+        spec = replace(spec, sha256=hashes[path.name])
     if sha256_file(path) != spec.sha256:
         raise ValueError(
             "checkpoint SHA256 mismatch; use the matching published weights/config pair"

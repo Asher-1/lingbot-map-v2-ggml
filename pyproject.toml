@@ -9,7 +9,7 @@ description = "LingBot-Map2 pure causal online streaming inference"
 readme = "README.md"
 requires-python = ">=3.10"
 license-files = ["LICENSE.txt", "LICENSES/*.txt", "LICENSES/THIRD_PARTY.md"]
-dependencies = ["torch>=2.8", "numpy", "Pillow", "opencv-python", "einops", "flashinfer-python"]
+dependencies = ["torch>=2.8", "numpy", "Pillow", "opencv-python", "einops", "flashinfer-python", "huggingface_hub>=0.25", "safetensors>=0.4.3"]
 
 [project.optional-dependencies]
 benchmark = ["scipy>=1.11", "open3d>=0.19", "PyYAML>=6"]

@@ -29,7 +29,7 @@
 
 - **2026-11-30** — Launched the online interactive demo on [Hugging Face Spaces](https://huggingface.co/spaces/robbyant/lingbot-v2-space).
 - **2026-11-23** — Added the [evaluation benchmark](benchmark/README.md) with dataset preparation and evaluation instructions.
-- **2026-11-21** — Released the causal streaming inference code. See [Model Download](#model-download) for the geometric streaming base model.
+- **2026-11-21** — Released the causal streaming inference code. See [Quick Start](#quick-start) to load the Geometric Streaming Base Model.
 
 ---
 
@@ -69,12 +69,13 @@ Compared to **LingBot-Map (V1)**, **LingBot-Map 2.0** substantially reduces long
 - [Demo Video](#demo-video)
 - [TODO](#todo)
 - [Installation](#installation)
-- [Model Download](#model-download)
 - [Quick Start](#quick-start)
+  - [Example Code](#example-code)
 - [Interactive Demo (`demo.py`)](#interactive-demo)
 - [Streaming Inference (`infer.py`)](#streaming-inference)
 - [Benchmarks](#benchmarks)
 - [Resources](#resources)
+- [Manual Checkpoint Download (Optional)](#model-download)
 - [License](#license)
 - [Citation](#citation)
 - [Acknowledgments](#acknowledgments)
@@ -151,56 +152,47 @@ for compatible CUDA and cuDNN versions.
 
 ---
 
-<a id="model-download"></a>
-## 📦 Model Download
-
-| Model Name | Hugging Face | ModelScope | Description |
-| :--- | :--- | :--- | :--- |
-| LingBot-Map 2.0 Geometric Streaming Base Model | [Hugging Face](https://huggingface.co/robbyant/lingbot-map-v2-base-streaming) ([Collection](https://huggingface.co/collections/robbyant/lingbot-map-v2)) | [ModelScope](https://modelscope.cn/models/Robbyant/lingbot-map-v2) | Pure causal checkpoint for online 3D reconstruction. |
-
-Download the paired configuration (`config.json`) and weights (`model_weights.pt`) with `download_model.py`, which automatically validates the weight SHA-256:
-
-**From Hugging Face:**
-
-```bash
-pip install -U huggingface_hub
-python download_model.py --source hf --output checkpoints/base-streaming
-```
-
-Or download directly with the Hugging Face CLI:
-
-```bash
-hf download robbyant/lingbot-map-v2-base-streaming \
-    config.json model_weights.pt --local-dir checkpoints/base-streaming
-```
-
-**From ModelScope:**
-
-```bash
-pip install -U modelscope
-python download_model.py --source modelscope --output checkpoints/base-streaming
-```
-
-Or download directly with the ModelScope CLI:
-
-```bash
-modelscope download --model Robbyant/lingbot-map-v2 \
-    config.json model_weights.pt --local_dir checkpoints/base-streaming
-```
-
-Keep `model_weights.pt` and `config.json` together and pass both paths as shown below. The [released configuration](configs/base-streaming.json) describes the Geometric Streaming Base Model checkpoint; [causal.example.json](configs/causal.example.json) is only a schema example. The loader checks the checkpoint SHA256, causal training mode, and every parameter key and shape. It accepts a model-only tensor dictionary or a `model` tensor dictionary loaded with `weights_only=True`.
-
----
-
 <a id="quick-start"></a>
 ## 🚀 Quick Start
 
-Run streaming reconstruction on a folder of RGB images:
+Start with `GCRStream.from_pretrained()` to load the released model from Hugging Face. The first load downloads the configuration and Safetensors weights. Subsequent loads reuse the Hub cache. For offline use after the first download, pass `local_files_only=True`.
+
+<a id="python-api"></a>
+
+### Example Code
+
+Run the Geometric Streaming Base Model on a folder containing at least eight RGB images in capture order. Streaming inference requires a BF16-capable CUDA GPU.
+
+```python
+from lingbot_map2 import GCRStream
+from lingbot_map2.utils.load_fn import image_paths, uniform_keyframe_ids
+
+# Setup
+model = GCRStream.from_pretrained("robbyant/lingbot-map-v2-base-streaming").to("cuda").eval()
+
+# Load images in natural filename order and select frames for the KV cache.
+paths = image_paths("path/to/rgb", None)
+keyframes = set(uniform_keyframe_ids(len(paths), prefix=model.config.scale_frames))
+
+# Run online inference on every image.
+with model.create_stream() as stream:
+    for index, path in enumerate(paths):
+        prediction = stream.online(path, persistent=index in keyframes)
+        if prediction is None:
+            continue  # The first seven frames are buffered for initialization.
+        poses = prediction["poses_c2w"]
+        depth = prediction["depth"]
+        print(poses.shape, depth.shape)
+```
+
+The eighth call returns poses and depth maps for the first eight frames. Each subsequent call returns one frame. Predictions also include `intrinsics` and `depth_conf`. See [Inputs and Outputs](#inputs-and-outputs) for shapes and coordinate conventions.
+
+### Command Line
+
+Run streaming reconstruction on a folder of RGB images. The CLI loads the released model from the Hugging Face Hub by default.
 
 ```bash
 python infer.py \
-    --checkpoint checkpoints/base-streaming/model_weights.pt \
-    --config checkpoints/base-streaming/config.json \
     --images path/to/rgb \
     --output outputs/sequence
 ```
@@ -220,8 +212,6 @@ sequences, follow the CUDA setup in that step.
 
 ```bash
 python demo.py \
-    --checkpoint checkpoints/base-streaming/model_weights.pt \
-    --config checkpoints/base-streaming/config.json \
     --images path/to/rgb --mask-sky
 ```
 
@@ -293,23 +283,20 @@ hf download robbyant/lingbot-map-v2-examples --repo-type dataset \
 ```bash
 # KITTI 08 (321 preselected keyframes)
 python example/prepare_kitti08.py /path/to/data_odometry_color.zip
-python demo.py --checkpoint checkpoints/base-streaming/model_weights.pt \
-    --config checkpoints/base-streaming/config.json --images example/kitti08 \
+python demo.py --images example/kitti08 \
     --width 512 --height 288 --keyframe-interval 1 --depth-stride 1
 
 # Oxford Keble College 05 (320 preselected keyframes from the 11,544-frame sequence)
 hf download robbyant/lingbot-map-v2-examples --repo-type dataset oxford_keble_college_05.tar --local-dir example
 tar -xf example/oxford_keble_college_05.tar -C example
-python demo.py --checkpoint checkpoints/base-streaming/model_weights.pt \
-    --config checkpoints/base-streaming/config.json --images example/oxford_keble_college_05 \
+python demo.py --images example/oxford_keble_college_05 \
     --width 512 --height 384 --keyframe-interval 1 --depth-stride 1 --mask-sky
 ```
 
 The interval of 1 retains every supplied keyframe. See the example README for the ordered manifest, image checksums and attribution.
 
 Use `--images path/to/rgb` for your own image folder, or provide an ordered list
-with `--image-list frames.json`. The matching causal checkpoint and JSON
-configuration are required. `--model_path` and `--image_folder` are accepted
+with `--image-list frames.json`. `--model_path` and `--image_folder` are accepted
 aliases. `demo.py` uses the same preprocessing as `infer.py` and caps persistent
 KV-cache keyframes with `--num-keyframes` (default `320`, keeping the
 initialization prefix plus uniformly spaced frames through the final frame so
@@ -332,47 +319,16 @@ size to align RGB colors with predicted depth.
 
 ### Display options
 
-The drawing defaults follow LingBot-Map's demo with a compact default camera
-scale: `--point-size 0.00001`, `--camera-size 0.01` (slider range down to
-`0.001`), `--conf-threshold 1.5` (an absolute confidence threshold), and
-`--downsample-factor 10` (keep every tenth point after filtering). Cameras use
-small, untextured frustums with a temporal color gradient; click a camera to
-view the scene from its pose. **Overview** and **Look At Scene Center** use
-camera positions to avoid letting far-away points dominate the view, and
-**Reset Defaults** restores the initial sliders, 3D mode, and overview camera.
+- **Point cloud.** Increase `--conf-threshold` (default `1.5`) to hide low-confidence points. By default, `--downsample-factor 10` shows every tenth remaining point. Adjust marker sizes with `--point-size` (default `0.00001`) and `--camera-size` (default `0.01`).
+- **Depth display.** `--depth-stride N` displays depth from every Nth frame (default `1`). Camera poses and RGB previews are shown for every frame.
+- **Sky masking.** `--mask-sky` uses CUDA when the [ONNX Runtime GPU provider](#viewer-install) is available and falls back to CPU otherwise. Use `--sky-cpu` to save GPU memory at the cost of speed.
+- **Low GPU memory.** The demo automatically enables `--low-vram` to keep the KV cache on CPU. Use `--no-low-vram` to override it.
 
-The visibility slider follows V1's range of 1 to 5, in steps of 0.01. Changing
-the threshold or downsample factor removes the old clouds and recreates them
-from the filtered, sampled points. Raw confidence scores can exceed 5; this
-slider is an absolute cutoff, not a percentile or probability.
-
-`--mask-sky` enables the same ONNX sky segmentation and threshold as LingBot-Map.
-On first use, the model is downloaded from
-[skyseg](https://huggingface.co/JianyuanWang/skyseg) to
-`~/.cache/lingbot-map2/skyseg.onnx`. Use `--sky-model /path/to/skyseg.onnx` for an
-existing model and `--sky-mask-dir /path/to/cache` to reuse masks. Segmentation
-uses CUDA when the [GPU runtime](#viewer-install) is available, and falls back
-to CPU automatically otherwise. If GPU memory is limited, pass `--sky-cpu` to
-force sky segmentation to run on CPU (note that `--sky-cpu` is significantly
-slower, especially on long image sequences). Segmentation runs on the processed RGB
-canvas, aligned with the predicted depth.
-
-`--depth-stride` optionally projects depth every N frames (default 1) while
-keeping all camera frustums and RGB previews. These controls only affect
-visualization; inference and saved predictions are left unchanged.
-
-When available memory is low, `demo.py` automatically enables `--low-vram`.
-This mode keeps the paged KV cache in CPU memory and runs inference in eager
-mode. Every input frame still receives a camera pose and a dense depth map.
-Use `--low-vram` or `--no-low-vram` to override automatic selection.
-
-The server binds to `127.0.0.1:8080` by default. For a remote machine, forward the port:
+For a remote demo, forward the default port and open `http://localhost:8080` locally.
 
 ```bash
 ssh -L 8080:127.0.0.1:8080 user@host
 ```
-
-Use `--port` to select another port, or `--host` to choose a different bind address.
 
 ---
 
@@ -385,39 +341,11 @@ Use `--images` for a naturally sorted image folder, or provide a JSON list of im
 
 ```bash
 python infer.py \
-    --checkpoint checkpoints/base-streaming/model_weights.pt \
-    --config checkpoints/base-streaming/config.json \
     --image-list frames.json \
     --output outputs/sequence
 ```
 
 Relative image paths in the list are resolved against the JSON file. Use a new output directory for each run.
-
-### Python API
-
-`load_model()` returns a `GCRStream`, the causal streaming model in this release.
-
-```python
-from lingbot_map2 import load_model
-from lingbot_map2.utils.load_fn import image_paths, uniform_keyframe_ids
-
-model = load_model(
-    "checkpoints/base-streaming/model_weights.pt",
-    config="checkpoints/base-streaming/config.json",
-)
-
-paths = image_paths("path/to/rgb", None)
-keyframes = set(uniform_keyframe_ids(len(paths), prefix=model.config.scale_frames))
-with model.create_stream() as stream:
-    for raw_id, path in enumerate(paths):
-        prediction = stream.online(path, persistent=raw_id in keyframes)
-        if prediction is not None:
-            print(prediction["poses_c2w"].shape)
-```
-
-The first eight frames initialize the stream: the first seven calls return `None`, and the eighth returns predictions for the prefix. Each later call returns the current frame's prediction.
-
-Inputs can be image paths, RGB arrays or preprocessed tensors. Outputs include camera-to-world poses, intrinsics, depth and confidence; depth and translation have arbitrary scene scale. See [Inputs and Outputs](#inputs-and-outputs) below for shapes and coordinate conventions.
 
 ### Streaming with Keyframes
 
@@ -445,7 +373,8 @@ One active stream owns a model. Use the context manager or `stream.close()` to r
 
 | Argument | Default | Description |
 | :--- | :--- | :--- |
-| `--config` | `<checkpoint>.json` | Matching causal checkpoint configuration |
+| `--checkpoint` | Hugging Face Hub | Optional local model weights |
+| `--config` | `<checkpoint>.json` for local weights | Matching configuration when using `--checkpoint` |
 | `--width`, `--height` | From configuration | Input size; each dimension must be divisible by 16 |
 | `--device` | `cuda:0` | Inference device |
 | `--compile` / `--no-compile` | Enabled | Compiled or eager streaming computation |
@@ -525,6 +454,47 @@ Public resource links will be added here as they become available.
 | <a id="modelscope"></a>ModelScope | [Geometric Streaming Base Model](https://modelscope.cn/models/Robbyant/lingbot-map-v2) | Geometric streaming base model checkpoint mirror |
 | <a id="online-demo"></a>Online Demo | [Hugging Face Space](https://huggingface.co/spaces/robbyant/lingbot-v2-space) | Interactive browser-based 3D reconstruction demo |
 | Demo Video | [Watch on Hugging Face](https://huggingface.co/datasets/robbyant/lingbot-map-v2-demo/blob/main/demo.mp4) | English streaming reconstruction demo |
+
+---
+
+<a id="model-download"></a>
+## 📦 Manual Checkpoint Download (Optional)
+
+| Model Name | Hugging Face | ModelScope | Description |
+| :--- | :--- | :--- | :--- |
+| LingBot-Map 2.0 Geometric Streaming Base Model | [Hugging Face](https://huggingface.co/robbyant/lingbot-map-v2-base-streaming) ([Collection](https://huggingface.co/collections/robbyant/lingbot-map-v2)) | [ModelScope](https://modelscope.cn/models/Robbyant/lingbot-map-v2) | Pure causal checkpoint for online 3D reconstruction. |
+
+For a local PyTorch checkpoint, download `config.json` and `model_weights.pt` together using one of the following commands.
+
+**From Hugging Face:**
+
+```bash
+pip install -U huggingface_hub
+python download_model.py --source hf --output checkpoints/base-streaming
+```
+
+Or download directly with the Hugging Face CLI:
+
+```bash
+hf download robbyant/lingbot-map-v2-base-streaming \
+    config.json model_weights.pt --local-dir checkpoints/base-streaming
+```
+
+**From ModelScope:**
+
+```bash
+pip install -U modelscope
+python download_model.py --source modelscope --output checkpoints/base-streaming
+```
+
+Or download directly with the ModelScope CLI:
+
+```bash
+modelscope download --model Robbyant/lingbot-map-v2 \
+    config.json model_weights.pt --local_dir checkpoints/base-streaming
+```
+
+To use these local files, add `--checkpoint checkpoints/base-streaming/model_weights.pt --config checkpoints/base-streaming/config.json` to the inference or demo command. The [released configuration](configs/base-streaming.json) describes the Geometric Streaming Base Model checkpoint; [causal.example.json](configs/causal.example.json) is only a schema example. The loader checks the checkpoint SHA256, causal training mode, and every parameter key and shape. It accepts a model-only tensor dictionary or a `model` tensor dictionary loaded with `weights_only=True`.
 
 ---
 

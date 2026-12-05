@@ -1,0 +1,5 @@
+build*/
+models/gguf/*.gguf
+models/pytorch/*
+!models/pytorch/.gitkeep
+benchmarks/*.bin

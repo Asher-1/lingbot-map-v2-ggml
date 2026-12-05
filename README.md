@@ -72,7 +72,16 @@ Compared to **LingBot-Map (V1)**, **LingBot-Map 2.0** substantially reduces long
 - [Quick Start](#quick-start)
   - [Example Code](#example-code)
 - [Interactive Demo (`demo.py`)](#interactive-demo)
+  - [Example reconstructions](#example-reconstructions)
+- [Native C++ GGML Engine (`cpp_ggml`)](#ggml-engine)
+  - [Your image sequences](#your-image-sequences)
+  - [View saved predictions](#view-saved-predictions)
+  - [Display options](#display-options)
 - [Streaming Inference (`infer.py`)](#streaming-inference)
+  - [Select an Input Sequence](#select-an-input-sequence)
+  - [Streaming with Keyframes](#streaming-with-keyframes)
+  - [Inference Options](#inference-options)
+  - [Inputs and Outputs](#inputs-and-outputs)
 - [Benchmarks](#benchmarks)
 - [Resources](#resources)
 - [Manual Checkpoint Download (Optional)](#model-download)
@@ -264,6 +273,124 @@ Online streaming reconstructions produced by `demo.py`:
     </td>
   </tr>
 </table>
+---
+
+<a id="ggml-engine"></a>
+## ⚡ Native C++ GGML Engine (`cpp_ggml`)
+
+The same Online streaming model runs as a pure C++ ggml inference engine
+([ggml](https://github.com/ggml-org/ggml) v1.1.1, no PyTorch at inference time),
+behind the same official viewer. `run_gui.sh` is the one-command entry for
+either engine:
+
+```bash
+bash run_gui.sh --engine ggml --image_folder path/to/rgb          # native engine
+bash run_gui.sh --engine pytorch --image_folder path/to/rgb        # demo.py
+bash run_gui.sh                                                    # auto: pytorch when the checkpoint + torch exist, else ggml
+```
+
+The ggml engine streams a live viser view while the C++ runtime runs, then
+hands the reconstruction to the identical `PointCloudViewer`; preprocessing
+(`cover_resize`), the 8-frame prefix, the sliding window, the keyframe policy
+of `demo.py` (`select_demo_keyframes`: the 320-frame budget, so sequences of up
+to 320 frames keep every frame) and the output contract (`poses_c2w`,
+`intrinsics`, `depth`, `depth_conf`) are the same, so the two reconstructions
+are directly comparable. It needs only the viewer dependencies
+(`pip install -e ".[vis]"`) and a GGUF converted from the official checkpoint —
+straight from the published Hub weights, the same source `demo.py` / `infer.py`
+load by default:
+
+```bash
+export PATH=/usr/local/cuda/bin:$PATH
+cmake -S cpp_ggml -B cpp_ggml/build-cuda -DCMAKE_BUILD_TYPE=Release -DLINGBOT_GGML_CUDA=ON
+cmake --build cpp_ggml/build-cuda --parallel 8
+python cpp_ggml/scripts/convert_lingbot2.py --hub \
+    cpp_ggml/models/gguf/lingbot-map2-base-streaming-bf16.gguf
+python cpp_ggml/scripts/verify_gguf.py --hub \
+    cpp_ggml/models/gguf/lingbot-map2-base-streaming-bf16.gguf   # bit-exact check
+# a local model_weights.pt / model.safetensors converts the same way:
+# python cpp_ggml/scripts/convert_lingbot2.py checkpoints/base-streaming/model_weights.pt <out>.gguf
+```
+
+`ggml_demo.py` and `ggml_infer.py` convert that default GGUF themselves when it
+is missing, so a first run needs no `.pt` download at all.
+
+Accuracy is validated against the Python engine by
+`cpp_ggml/scripts/compare_parity.py`: on the first 16 frames of `courthouse` the
+prefix batch agrees to ~0.6 mm / 0.024 deg / 0.6 % depth relative (digit-for-digit
+with earlier builds), the streaming phase to ~1.8 mm / 0.071 deg / 2.0 % relative
+on the current CUDA-graphs engine — the latter being the same order as the
+model's own kernel-numerics noise (the Python engine alone moves 1.2 % under a
+benign GEMM accumulation change); the 96-frame gate re-passed on CUDA
+(stream rot 0.144 deg). Every weight format was re-gated on this engine on
+both backends (`cpp_ggml/benchmarks/README.md`).
+
+The checkpoint is F32, so the GGUF family has a lossless copy of it
+(`-outtype f32`), the default `bf16` (the BF16 values the Python engine
+actually multiplies after autocast: the bit-exact image of the official
+engine and therefore the parity reference) and three quantised variants:
+`q6_k` and `q4_k` (fails the accuracy budget) and `q8_0`, the one to deploy.
+With `--head-dtype f16` the `q8_0` model also stores the camera and depth
+heads in F16: 1.4 GB instead of 1.9 GB, about 2 ms/frame faster on CUDA and
+Vulkan, and as accurate as `q8_0` (rotation RMSE 0.13 deg against PyTorch over
+286 frames, measured on the 2026-11-29 engine). `q6_k` passes the gates but its
+rotation error grows along a
+long stream (0.15 -> 0.27 deg) while it is larger than `q8_0` with F16 heads:
+no reason to use it. `q8_k` is not offered because ggml v1.1.1 has no CUDA
+MMQ kernel for it.
+
+```bash
+python cpp_ggml/scripts/convert_lingbot2.py --hub --outtype q8_0 --head-dtype f16 \
+    cpp_ggml/models/gguf/lingbot-map2-base-streaming-q8_0-f16h.gguf
+python cpp_ggml/scripts/run_benchmarks.py            # speed and memory per format
+```
+
+On an RTX 4090 (64 frames of `courthouse`, 512x288, one measured stream) every
+weight format except `q4_k` passes the parity gate on both the CUDA and the
+Vulkan backend. The streaming step of the C++ engine is replayed from a
+captured CUDA graph (step-invariant cgraph: K/V pages land through
+`ggml_set_rows`, the attention reads a bucket-aligned extent cut by
+persistent masks), which closed the launch gap the engine used to have: in
+the same loaded measurement window the CUDA backend needs 43.5 ms/frame for
+`bf16` against 50.6 for PyTorch eager and 41.6 for `torch.compile`, and on
+a quiet host it sits at the GPU floor at 41.0 ms — at the same number as
+`torch.compile`, and unlike the pre-graphs engine it no longer tracks the
+host load. In an earlier quiet-host session with both engines interleaved,
+PyTorch eager needed 49.5 ms/frame, `torch.compile` 47.5-48.3, and the ggml
+CUDA backend 41.5-41.8 for `q8_0` with F16 heads and 43.3-45.0 for `bf16`,
+with 2.5-3.8 GB less device memory (about 9.5 GB against 12-13 GB). A
+MUL_MAT + bias cublasLt epilogue fusion
+(`cpp_ggml/third_party/patches/ggml-lingbot-v1.1.1.patch`) had already
+taken ~1.25 ms off the bf16 step on the launch-bound CPU side. The Vulkan backend
+with all five Vulkan fusions under `cpp_ggml/third_party/patches/` is at eager level:
+50.8 ms/frame for `bf16` and 52.3 for `q8_0` with F16 heads in the 2026-11-30
+headline window (66.9 before the long-K/V attention split; a LayerNorm fusion takes
+4-7 ms off the Vulkan step, its BF16 64x64 GEMM tile 2.6-3.5 ms more off the
+`bf16` step, the quantized tile 3.6-3.7 ms off `q8_0` / `q6_k`, and an
+element-wise ADD/MUL chain fusion ~1 ms more in its own interleaved A/B,
+which postdates the headline rows).
+
+A binary built without `-DGGML_NATIVE=OFF` only runs on the GPU generation it
+was built on; `cpp_ggml/README.md` ("Build") lists the three ways to set the
+target architectures.
+
+![GGML speed and memory against the official PyTorch engine](cpp_ggml/benchmarks/inference_speed.png)
+
+![GGML accuracy per weight format on CUDA and Vulkan](cpp_ggml/benchmarks/accuracy_weights.png)
+
+`infer.py` also runs on the native engine: `python ggml_infer.py --images <dir>
+--output <dir>` drives `lingbot-map2-cli --pipe` frame by frame through the
+same `load_model`/`Stream` interface, and `demo.py --predictions <dir>` replays
+the result. Full tables (per format and backend, with the MMQ build and the
+CPU backend), the model cards and the validation protocol are in
+[`cpp_ggml/benchmarks/`](cpp_ggml/benchmarks/README.md) and
+[`cpp_ggml/models/MODEL_CARD.md`](cpp_ggml/models/MODEL_CARD.md); the paper
+benchmark's `run.py` stage has a GGML counterpart in
+[`benchmark/run_ggml.py`](benchmark/README.md#ggml-engine-method-run_ggmlpy);
+on the full KITTI odometry split (11 scenes, 23,201 frames) both engines agree
+within the kernel-numerics noise band (Sim(3) ATE 18.70 vs 18.64 m, micro
+AUC@5 17.73 vs 17.63). The contract, the numbers and the diagnostics are
+documented in [`cpp_ggml/README.md`](cpp_ggml/README.md).
 
 ### Your image sequences
 
@@ -294,6 +421,18 @@ python demo.py --images example/oxford_keble_college_05 \
 ```
 
 The interval of 1 retains every supplied keyframe. See the example README for the ordered manifest, image checksums and attribution.
+
+On the native engine the same sequences run through `ggml_demo.py`; a geometry
+other than 512x288 is another GGUF (`--width` / `--height` at conversion), so
+Oxford at 512x384 converts once:
+
+```bash
+python cpp_ggml/scripts/convert_lingbot2.py --hub --width 512 --height 384 \
+    cpp_ggml/models/gguf/lingbot-map2-base-streaming-bf16-512x384.gguf
+python ggml_demo.py --images example/oxford_keble_college_05 \
+    --model cpp_ggml/models/gguf/lingbot-map2-base-streaming-bf16-512x384.gguf \
+    --keyframe-interval 1 --depth-stride 1 --mask-sky
+```
 
 Use `--images path/to/rgb` for your own image folder, or provide an ordered list
 with `--image-list frames.json`. `--model_path` and `--image_folder` are accepted
@@ -436,21 +575,19 @@ python run.py      --config configs/kitti.yaml
 python evaluate.py --config configs/kitti.yaml
 ```
 
-Use the same workflow with another dataset configuration. The benchmark guide includes [data preparation](benchmark/README.md#data-preparation), [configuration](benchmark/README.md#configuration-system) and [evaluation metrics](benchmark/README.md#evaluation-metrics).
+Use the same workflow with another dataset configuration. The benchmark guide includes [data preparation](benchmark/README.md#data-preparation), [configuration](benchmark/README.md#configuration-system) and [evaluation metrics](benchmark/README.md#evaluation-metrics). `benchmark/run_ggml.py` replaces the `run.py` stage with the native C++ engine and takes the same `--plot-trajectory`; `benchmark/visualize.py` reads its predictions unchanged.
 
 ---
 
 <a id="resources"></a>
 ## 🔗 Resources
 
-Public resource links will be added here as they become available.
-
 | Resource | Link | Description |
 | :--- | :--- | :--- |
 | Technical Report | [Read the PDF](docs/lingbot-map-v2_paper.pdf) | Reconsolidatable Streaming 3D Reconstruction |
 | <a id="arxiv"></a>arXiv | [2611.36099 (PDF)](https://arxiv.org/pdf/2611.36099) | Preprint and technical report |
 | <a id="project-website"></a>Project Website | [Website](https://technology.robbyant.com/lingbot-map-v2) | Project overview and visual results |
-| <a id="hugging-face"></a>Hugging Face | [Geometric Streaming Base Model](https://huggingface.co/collections/robbyant/lingbot-map-v2) | Geometric streaming base model checkpoint and configuration |
+| <a id="hugging-face"></a>Hugging Face | [Geometric Streaming Base Model](https://huggingface.co/robbyant/lingbot-map-v2-base-streaming) ([Collection](https://huggingface.co/collections/robbyant/lingbot-map-v2)) | Geometric streaming base model checkpoint and configuration |
 | <a id="modelscope"></a>ModelScope | [Geometric Streaming Base Model](https://modelscope.cn/models/Robbyant/lingbot-map-v2) | Geometric streaming base model checkpoint mirror |
 | <a id="online-demo"></a>Online Demo | [Hugging Face Space](https://huggingface.co/spaces/robbyant/lingbot-v2-space) | Interactive browser-based 3D reconstruction demo |
 | Demo Video | [Watch on Hugging Face](https://huggingface.co/datasets/robbyant/lingbot-map-v2-demo/blob/main/demo.mp4) | English streaming reconstruction demo |

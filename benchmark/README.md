@@ -17,11 +17,12 @@ and scoring only; it is never an input to the model.
 2. [Supported Datasets](#supported-datasets)
 3. [Data Preparation](#data-preparation)
 4. [Configuration System](#configuration-system)
-5. [Evaluation Metrics](#evaluation-metrics)
-6. [Interrupt and Resume](#interrupt-and-resume)
-7. [Output Layout](#output-layout)
-8. [Dense References and Shared ROI](#dense-references-and-shared-roi)
-9. [Explicit Manifests (Advanced)](#explicit-manifests-advanced)
+5. [GGML Engine Method (`run_ggml.py`)](#ggml-engine-method-run_ggmlpy)
+6. [Evaluation Metrics](#evaluation-metrics)
+7. [Interrupt and Resume](#interrupt-and-resume)
+8. [Output Layout](#output-layout)
+9. [Dense References and Shared ROI](#dense-references-and-shared-roi)
+10. [Explicit Manifests (Advanced)](#explicit-manifests-advanced)
 
 ## Quick Start
 
@@ -576,6 +577,7 @@ The configuration layout follows the three-stage workflow:
 ```text
 benchmark/
   prepare.py, run.py, evaluate.py   pipeline entrypoints
+  run_ggml.py                      the same inference stage on the native C++ GGML engine
   reference.py                     dense-reference preparation
   benchmark/
     core/                          configuration, hashes and result records
@@ -585,10 +587,12 @@ benchmark/
     protocols.py                   paper splits, frame selection and geometry
   methods/
     lingbot_map2.py                 native pure Online model loading and inference
+    lingbot_map2_ggml.py            GGML engine behind the same `run_scene` contract
   configs/
     kitti.yaml                     workspace, datasets and methods
     datasets/kitti.yaml             raw_data_root, protocol and scene selection
     methods/lingbot_map2.yaml       checkpoint, device and compilation
+    methods/lingbot_map2_ggml.yaml  GGUF, backend, build directory, KV dtype
   envs/                            environment installation
 ```
 
@@ -601,6 +605,63 @@ config, set the data paths and causal checkpoint, then use that same config for
 all three stages. The dataset protocol fixes frame selection, input size and
 scoring settings. See [Data Preparation](#data-preparation) for acquisition links and required layouts.
 
+## GGML Engine Method (`run_ggml.py`)
+
+The native C++ engine ([`cpp_ggml/`](../cpp_ggml/README.md), ggml v1.1.1, no
+PyTorch) runs the same prepared plan through `run_ggml.py` instead of `run.py`.
+It shares the plan, the scene runner and the prediction layout with the PyTorch
+method, writes the same `ATTEMPT.json` / `COMPLETE.json` receipts, and is scored
+by the unchanged `evaluate.py`:
+
+```bash
+python prepare.py  --config configs/kitti.yaml
+python run_ggml.py  --config configs/kitti.yaml [--scene 00]      # instead of run.py
+python evaluate.py --config configs/kitti.yaml
+
+# or an explicit prepared plan
+python run_ggml.py --plan outputs/benchmark/kitti/plan/plan.json --scene 00 \
+    --gguf cpp_ggml/models/gguf/lingbot-map2-base-streaming-q8_0.gguf --output <new dir>
+```
+
+Engine settings live in [`configs/methods/lingbot_map2_ggml.yaml`](configs/methods/lingbot_map2_ggml.yaml)
+(`_gguf`, `_backend`, `_build`, `_kv_dtype`, `_depth`; paths resolve relative to
+the YAML) and can be overridden with `--gguf`, `--backend`, `--build`,
+`--kv-dtype`, `--no-depth`, `--threads`. `--dry-run` prints the resolved
+settings without loading anything. The GGUF must carry the protocol's input
+geometry (512x288 for KITTI / VBR / TaT; the engine does not resize, so the
+Oxford / CroCoDL / EuRoC / Princeton365 sizes need their own conversion) and
+its temporal capacity must hold the plan's keyframes. As with `run.py`, existing
+prediction directories are immutable.
+
+`--plot-trajectory` works here exactly as in `run.py`: after inference it renders
+the paper-style Sim(3)-aligned trajectory plots into
+`<workspace>/<dataset>/trajectories/` (requires `matplotlib`), and
+`visualize.py --config ...` reads GGML predictions unchanged because the layout
+is shared.
+
+The two engines are validated against each other on the same frames, not
+through this benchmark: GGML vs PyTorch agrees to ~1.4 mm position, 0.036 deg
+rotation and 1.5 % relative streaming depth, which is the Python engine's own
+kernel-numerics noise (see [`cpp_ggml/benchmarks/`](../cpp_ggml/benchmarks/README.md)).
+
+A full-dataset GGML run is recorded on KITTI (2026-11-30): 11/11 scenes,
+23,201 frames, the same prepared plan, `bf16` GGUF on CUDA0 with the bf16
+pool, scored by the unchanged `evaluate.py`:
+
+| Metric | PyTorch `run.py` | GGML `run_ggml.py` (bf16) |
+| --- | --- | --- |
+| Sim(3) ATE, sequence mean (m) | 18.699 | 18.641 |
+| RPE translation (m) | 0.770 | 0.736 |
+| RPE rotation (deg) | 0.183 | 0.184 |
+| Micro AUC @3 / @5 / @15 / @30 (%) | 8.28 / 17.73 / 54.62 / 74.68 | 8.15 / 17.63 / 54.86 / 74.88 |
+
+Both runs score the same 37,421,945 camera pairs. Every per-scene difference
+stays inside the kernel-numerics noise band (largest ATE gap: scene 00,
+38.375 vs 37.190 m, -3.1 % at the arbitrary scene scale of a Sim(3) alignment;
+near-tied scenes such as 00/02 can swap order within that band). The run also
+fixed two multi-scene wrapper bugs in `ggml_infer.py` (committed-capacity
+counting and the unread `LBRS` reset ack); single-scene diagnostics had never
+exercised either path.
 
 ## Evaluation Metrics
 

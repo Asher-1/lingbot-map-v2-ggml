@@ -1,0 +1,4 @@
+[submodule "cpp_ggml/third_party/ggml"]
+	path = cpp_ggml/third_party/ggml
+	url = https://github.com/Asher-1/ggml
+	branch = lingbot-v1.1.1

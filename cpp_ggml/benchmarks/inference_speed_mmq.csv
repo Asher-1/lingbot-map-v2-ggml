@@ -1,0 +1,5 @@
+engine,backend,weights,kv,frames,stream_frames,image,model_mb,load_ms,prefix_ms,prefix_per_frame_ms,stream_median_ms,stream_p90_ms,stream_max_ms,stream_fps,device_used_after_load_mb,device_used_peak_mb,device_total_mb
+ggml,CUDA0,bf16,bf16,64,56,512x288,2683.4,3397.8,359.2,44.760,122.804,123.737,125.748,8.14,9750,11149,24078
+ggml,CUDA0,q8_0,bf16,64,56,512x288,1874.9,1219.0,323.1,40.241,122.489,125.128,127.526,8.16,8875,10306,24078
+ggml,CUDA0,q6_k,bf16,64,56,512x288,1665.7,1162.1,334.4,41.703,124.046,124.877,125.281,8.06,8683,10061,24078
+ggml,CUDA0,q4_k,bf16,64,56,512x288,1442.9,1012.7,326.9,40.724,122.409,124.094,126.508,8.17,8424,9786,24078

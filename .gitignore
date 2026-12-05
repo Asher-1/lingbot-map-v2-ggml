@@ -23,3 +23,7 @@ checkpoints/
 
 # Downloaded example distribution archives.
 /example/*.tar
+cpp_ggml/build-*
+*.gguf
+*.pth
+*.bin

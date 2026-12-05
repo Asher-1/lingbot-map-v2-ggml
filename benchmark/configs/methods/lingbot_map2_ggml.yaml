@@ -1,0 +1,10 @@
+# GGML engine settings for benchmark/run_ggml.py (the PyTorch method stays in
+# lingbot_map2.yaml; prepare.py and evaluate.py are shared unchanged). Paths
+# resolve relative to this file.
+model: GCRStream-GGML
+_mode: online
+_gguf: ../../../cpp_ggml/models/gguf/lingbot-map2-base-streaming-bf16.gguf  # or q8_0 / q6_k / q4_k / f16 / f32
+_backend: CUDA0          # ggml backend: CUDA0, Vulkan0 or CPU
+_build: ../../../cpp_ggml/build-cuda  # directory holding lingbot-map2-cli
+_kv_dtype: bf16          # paged K/V pool storage (the Python engine's dtype)
+_depth: true             # dense reconstruction requires true

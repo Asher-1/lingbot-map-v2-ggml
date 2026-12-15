@@ -7,9 +7,12 @@ and dense-reconstruction settings. The pipeline has three stages:
 **prepare** (data and frame selection), **run** (Online inference), and
 **evaluate** (metrics and dataset summaries).
 
-This benchmark uses pure causal Online checkpoints. The matching checkpoint and
-real-weight GPU results are pending release. Ground truth is used for preparation
-and scoring only; it is never an input to the model.
+The [released Geometric Streaming Base Model](https://huggingface.co/robbyant/lingbot-map-v2-base-streaming)
+was trained exclusively in causal mode. The paper's **Ours (Online)** results
+use the jointly trained checkpoint in causal mode. For long trajectories,
+the benchmark defaults to Uniform320 and the paper's main results use
+Uniform480. Both online settings predict every frame. Ground truth is used
+only for preparation and scoring.
 
 ## Table of Contents
 
@@ -59,10 +62,31 @@ for the full RGB, calibration, poses and scanner references required here.
 
 ### 2. Configure paths
 
+From the `benchmark/` directory, download the Safetensors checkpoint, configuration
+and checksum manifest into the same directory:
+
+```bash
+hf download robbyant/lingbot-map-v2-base-streaming model.safetensors config.json SHA256SUMS \
+    --local-dir ../checkpoints/base-streaming
+```
+
+Set these paths in [`configs/methods/lingbot_map2.yaml`](configs/methods/lingbot_map2.yaml).
+They are relative to the method YAML:
+
+```yaml
+_checkpoint: ../../../checkpoints/base-streaming/model.safetensors
+_config: ../../../checkpoints/base-streaming/config.json
+```
+
+If you already downloaded only `model.safetensors` and `config.json` for the
+released base model, the loader can verify the weights against the built-in
+SHA-256 digest. For other Safetensors exports, include the matching
+`SHA256SUMS`. For PyTorch weights, set `_checkpoint` to `model_weights.pt`
+and `_config` to the matching `config.json`.
+
 - `configs/datasets/<dataset>.yaml`: set `raw_data_root`; dense settings also need
   `reference_root`. Optionally select `scenes` for a partial run.
-- `configs/methods/lingbot_map2.yaml`: set `_checkpoint` and, if needed, `_config`
-  for the matching pure causal checkpoint JSON. `_device` and `_compile` control
+- `configs/methods/lingbot_map2.yaml`: `_device` and `_compile` control
   execution. `_depth: false` enables pose-only accuracy runs; dense reconstruction
   requires `_depth: true`.
 - `configs/<dataset>.yaml`: lists `datasets`, `methods` and `workspace`. The
@@ -621,9 +645,6 @@ scoring settings. See [Data Preparation](#data-preparation) for acquisition link
   execution settings or source versions in a dataset mean.
 - Reports list missing scenes. A full dataset mean is emitted only for complete
   accepted coverage. Diagnostics and incomplete runs retain per-scene metrics.
-
-Real-checkpoint GPU validation will accompany the pure causal checkpoint release.
-Installing the package does not launch an evaluation.
 
 ## Interrupt and Resume
 

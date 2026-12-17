@@ -24,10 +24,14 @@ def read_configs(path):
             raise ValueError(f"Expected a mapping in {file}")
         return value
 
-    def resolve(file, value):
+    def resolve(file, value, *, preserve_filename=False):
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"Expected a nonempty path in {file}")
-        return str((file.parent / Path(value).expanduser()).resolve())
+        path = file.parent / Path(value).expanduser()
+        # Hub snapshots link model.safetensors to a blob named after its hash.
+        if preserve_filename:
+            return str(path.parent.resolve() / path.name)
+        return str(path.resolve())
 
     path = Path(path).resolve(strict=True)
     base = read(path)
@@ -79,7 +83,7 @@ def read_configs(path):
     if type(depth) is not bool:
         raise ValueError("_depth must be a YAML Boolean")
     checkpoint = (
-        resolve(method_path, method["_checkpoint"])
+        resolve(method_path, method["_checkpoint"], preserve_filename=True)
         if method.get("_checkpoint")
         else None
     )

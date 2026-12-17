@@ -125,19 +125,40 @@ def checkpoint_paths(checkpoint, config=None):
     return path, config_path.resolve()
 
 
+# The original config.json identifies the PyTorch export. Pin its verified
+# Safetensors counterpart for standalone downloads of this release.
+_RELEASE_SAFETENSORS = {
+    "d3ae62a09d3caaeb0947c4372f6fb23a4c0e85304867fa9702948ba030310e27":
+        "9dcd47971f8915e731f19ff50cc42bbdbca97ffd50e3fa138d1e98f707732aeb",
+}
+
+
+def _safetensors_digest(path, spec):
+    manifest = path.parent / "SHA256SUMS"
+    try:
+        entries = manifest.read_text().splitlines()
+    except FileNotFoundError:
+        if spec.sha256 in _RELEASE_SAFETENSORS:
+            return _RELEASE_SAFETENSORS[spec.sha256]
+        raise FileNotFoundError(
+            f"Download the matching SHA256SUMS alongside {path} to verify these weights"
+        ) from None
+
+    hashes = {}
+    for line in entries:
+        if line.strip():
+            digest, name = line.split()
+            hashes[name] = digest
+    if hashes.get("model_weights.pt") != spec.sha256 or path.name not in hashes:
+        raise ValueError("Safetensors manifest does not match the checkpoint config")
+    return hashes[path.name]
+
+
 def resolve_checkpoint(checkpoint, config=None):
     path, config_path = checkpoint_paths(checkpoint, config)
     spec = CheckpointConfig.read(config_path)
     if path.suffix == ".safetensors":
-        entries = (path.parent / "SHA256SUMS").read_text().splitlines()
-        hashes = {}
-        for line in entries:
-            if line.strip():
-                digest, name = line.split()
-                hashes[name] = digest
-        if hashes.get("model_weights.pt") != spec.sha256 or path.name not in hashes:
-            raise ValueError("Safetensors manifest does not match the checkpoint config")
-        spec = replace(spec, sha256=hashes[path.name])
+        spec = replace(spec, sha256=_safetensors_digest(path, spec))
     if sha256_file(path) != spec.sha256:
         raise ValueError(
             "checkpoint SHA256 mismatch; use the matching published weights/config pair"
